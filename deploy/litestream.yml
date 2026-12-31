@@ -1,0 +1,10 @@
+# Continuous database replication. Credentials come from .env.backup:
+# LITESTREAM_ACCESS_KEY_ID, LITESTREAM_SECRET_ACCESS_KEY, BACKUP_BUCKET, BACKUP_ENDPOINT.
+# The bucket must be private, encrypted, versioned, and the key unable to delete old versions.
+dbs:
+  - path: /data/forbis.db
+    replica:
+      type: s3
+      bucket: ${BACKUP_BUCKET}
+      path: forbis-db
+      endpoint: ${BACKUP_ENDPOINT}

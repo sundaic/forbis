@@ -1,0 +1,40 @@
+# X-Client-IP is always overwritten: the API trusts it for rate limits and audit.
+(api) {
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy api:8000 {
+		header_up X-Client-IP {remote_host}
+	}
+}
+
+{$DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	handle /webhooks/* {
+		import api
+	}
+	handle /readyz {
+		import api
+	}
+
+	# Open this when Flutter development starts (docs/arsitektur.md).
+	# handle /api/* {
+	# 	import api
+	# }
+
+	handle_path /media/* {
+		root * /data-app/media
+		file_server
+	}
+
+	# The SvelteKit service goes here once the web app exists.
+	handle {
+		respond 404
+	}
+}

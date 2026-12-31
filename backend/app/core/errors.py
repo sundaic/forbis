@@ -1,0 +1,91 @@
+from collections.abc import Mapping
+from typing import Any
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
+from starlette.exceptions import HTTPException
+
+HTTP_CODES = {
+    401: "UNAUTHENTICATED",
+    403: "FORBIDDEN",
+    404: "NOT_FOUND",
+    405: "METHOD_NOT_ALLOWED",
+    413: "FILE_TOO_LARGE",
+    429: "RATE_LIMITED",
+}
+
+
+class AppError(Exception):
+    def __init__(
+        self,
+        status: int,
+        code: str,
+        message: str,
+        details: Any = None,
+        headers: Mapping[str, str] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+        self.details = details
+        self.headers = headers
+
+
+def not_found(message: str = "Data tidak ditemukan") -> AppError:
+    return AppError(404, "NOT_FOUND", message)
+
+
+def forbidden(message: str = "Anda tidak berhak melakukan ini") -> AppError:
+    return AppError(403, "FORBIDDEN", message)
+
+
+def conflict(message: str, code: str = "CONFLICT") -> AppError:
+    return AppError(409, code, message)
+
+
+def invalid(field: str, message: str) -> AppError:
+    return AppError(422, "VALIDATION_ERROR", "Data tidak valid", {field: [message]})
+
+
+def error_response(
+    status: int,
+    code: str,
+    message: str,
+    details: Any = None,
+    headers: Mapping[str, str] | None = None,
+) -> JSONResponse:
+    body = {"error": {"code": code, "message": message, "details": details}}
+    return JSONResponse(body, status_code=status, headers=headers)
+
+
+def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(AppError)
+    async def app_error(_: Request, exc: AppError) -> JSONResponse:
+        return error_response(exc.status, exc.code, exc.message, exc.details, exc.headers)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(_: Request, exc: HTTPException) -> JSONResponse:
+        code = HTTP_CODES.get(exc.status_code, "HTTP_ERROR")
+        return error_response(exc.status_code, code, str(exc.detail), headers=exc.headers)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+        # Submitted values are never echoed back.
+        # shortcut: messages are Pydantic's English; translate when the web forms show them.
+        details: dict[str, list[str]] = {}
+        for error in exc.errors():
+            location = error["loc"]
+            field = ".".join(str(part) for part in location[1:]) or str(location[0])
+            details.setdefault(field, []).append(error["msg"])
+        return error_response(422, "VALIDATION_ERROR", "Data tidak valid", details)
+
+    @app.exception_handler(OperationalError)
+    async def database_error(_: Request, exc: OperationalError) -> JSONResponse:
+        if "database is locked" not in str(exc.orig):
+            raise exc
+        return error_response(
+            503, "SERVICE_BUSY", "Server sedang sibuk, coba lagi", headers={"Retry-After": "1"}
+        )

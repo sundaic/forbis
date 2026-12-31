@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+var/
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+node_modules/
+.svelte-kit/
+build/
+deploy/.env.*
+deploy/.deployed
