@@ -1,0 +1,394 @@
+[
+ {
+  "key": "dapur",
+  "name": "Dapur Santri Barokah",
+  "category": "Makanan",
+  "city": "Tasikmalaya",
+  "description": "Dapur rumahan alumni pesantren. Camilan, lauk kering, dan madu dipilih sendiri, dikemas rapi setiap hari Senin sampai Sabtu.",
+  "service_area": "Seluruh Indonesia lewat ekspedisi",
+  "open_hours": "Senin–Sabtu 08.00–17.00 WIB",
+  "bank_name": "BSI",
+  "pesantren": "Pondok Pesantren Contoh Al-Hikmah",
+  "logo": "logo-dapur.webp",
+  "products": [
+   {
+    "name": "Keripik Pisang Gurih 250 gram",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 22000,
+    "price_is_from": false,
+    "description": "Keripik pisang kepok diiris tipis, digoreng renyah tanpa pengawet. Cocok untuk camilan keluarga.",
+    "images": [
+     "keripik-pisang-gurih-250-gram-1.webp",
+     "keripik-pisang-gurih-250-gram-2.webp"
+    ]
+   },
+   {
+    "name": "Rendang Daging Sapi 500 gram",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 145000,
+    "price_is_from": false,
+    "description": "Rendang dimasak pelan sampai kering dengan santan segar dan rempah lengkap. Tahan 7 hari di suhu ruang, lebih lama di kulkas.",
+    "images": [
+     "rendang-daging-sapi-500-gram-1.webp",
+     "rendang-daging-sapi-500-gram-2.webp"
+    ]
+   },
+   {
+    "name": "Sambal Bawang Rumahan 200 ml",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 30000,
+    "price_is_from": false,
+    "description": "Sambal pedas gurih dari cabai rawit dan bawang merah pilihan. Simpan di kulkas setelah dibuka.",
+    "images": [
+     "sambal-bawang-rumahan-200-ml-1.webp"
+    ]
+   },
+   {
+    "name": "Madu Hutan Asli 350 ml",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 85000,
+    "price_is_from": false,
+    "description": "Madu hutan disaring tanpa campuran gula. Kemasan botol kaca.",
+    "images": [
+     "madu-hutan-asli-350-ml-1.webp",
+     "madu-hutan-asli-350-ml-2.webp"
+    ]
+   },
+   {
+    "name": "Kurma Medjool 500 gram",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 120000,
+    "price_is_from": false,
+    "description": "Kurma besar, lembut, dan manis alami. Pas untuk sajian tamu dan bekal berbuka.",
+    "images": [
+     "kurma-medjool-500-gram-1.webp",
+     "kurma-medjool-500-gram-2.webp"
+    ]
+   },
+   {
+    "name": "Kue Kering Cokelat Chip Toples",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 55000,
+    "price_is_from": false,
+    "description": "Kue kering renyah dengan cokelat chip melimpah, dipanggang sesuai pesanan. Isi sekitar 300 gram.",
+    "images": [
+     "kue-kering-cokelat-chip-toples-1.webp",
+     "kue-kering-cokelat-chip-toples-2.webp"
+    ]
+   },
+   {
+    "name": "Brownies Panggang Potong",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 60000,
+    "price_is_from": false,
+    "description": "Brownies cokelat pekat, lembut di dalam. Satu loyang dipotong 16.",
+    "images": [
+     "brownies-panggang-potong-1.webp",
+     "brownies-panggang-potong-2.webp"
+    ]
+   },
+   {
+    "name": "Biji Kopi Sangrai Arabika 250 gram",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 78000,
+    "price_is_from": false,
+    "description": "Biji kopi arabika sangrai medium, disangrai per pesanan agar tetap segar.",
+    "images": [
+     "biji-kopi-sangrai-arabika-250-gram-1.webp",
+     "biji-kopi-sangrai-arabika-250-gram-2.webp"
+    ]
+   },
+   {
+    "name": "Paket Rempah Dapur Nusantara",
+    "category": "Makanan",
+    "kind": "produk",
+    "price": 48000,
+    "price_is_from": false,
+    "description": "Lada, pala, cengkih, kayu manis, dan ketumbar dalam kemasan terpisah.",
+    "images": [
+     "paket-rempah-dapur-nusantara-1.webp",
+     "paket-rempah-dapur-nusantara-2.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "konveksi",
+  "name": "Konveksi Nurul Huda",
+  "category": "Fashion",
+  "city": "Bandung",
+  "description": "Konveksi kecil yang dikelola alumni. Melayani eceran dan seragam majelis, jahitan rapi dengan bahan yang adem.",
+  "service_area": "Seluruh Indonesia",
+  "open_hours": "Senin–Jumat 09.00–16.00 WIB",
+  "bank_name": "Bank Muamalat",
+  "pesantren": "Pondok Pesantren Contoh Nurul Huda",
+  "logo": "logo-konveksi.webp",
+  "products": [
+   {
+    "name": "Kaos Polos Katun Combed 30s",
+    "category": "Fashion",
+    "kind": "produk",
+    "price": 55000,
+    "price_is_from": false,
+    "description": "Katun combed 30s yang adem dan tidak mudah melar. Ukuran S sampai XXL, sebutkan ukuran di catatan pesanan.",
+    "images": [
+     "kaos-polos-katun-combed-30s-1.webp"
+    ]
+   },
+   {
+    "name": "Kaos Sablon Ornamen Santri",
+    "category": "Fashion",
+    "kind": "produk",
+    "price": 75000,
+    "price_is_from": false,
+    "description": "Kaos putih dengan sablon ornamen, tinta menyatu dengan kain sehingga tidak mudah retak.",
+    "images": [
+     "kaos-sablon-ornamen-santri-1.webp"
+    ]
+   },
+   {
+    "name": "Kain Batik Biru Motif Bunga 2 meter",
+    "category": "Fashion",
+    "kind": "produk",
+    "price": 135000,
+    "price_is_from": false,
+    "description": "Kain katun motif biru klasik, warna tidak mudah pudar. Cocok untuk kemeja atau gamis.",
+    "images": [
+     "kain-batik-biru-motif-bunga-2-meter-1.webp"
+    ]
+   },
+   {
+    "name": "Taplak Meja Motif Paisley",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 90000,
+    "price_is_from": false,
+    "description": "Taplak tenun bermotif paisley penuh warna, ukuran 100 x 150 cm.",
+    "images": [
+     "taplak-meja-motif-paisley-1.webp",
+     "taplak-meja-motif-paisley-2.webp"
+    ]
+   },
+   {
+    "name": "Tas Selempang Kulit Cokelat",
+    "category": "Fashion",
+    "kind": "produk",
+    "price": 325000,
+    "price_is_from": false,
+    "description": "Tas kulit sapi jahit kuat, muat laptop 13 inci dan kitab. Makin lama makin bagus warnanya.",
+    "images": [
+     "tas-selempang-kulit-cokelat-1.webp",
+     "tas-selempang-kulit-cokelat-2.webp"
+    ]
+   },
+   {
+    "name": "Sepatu Flat Wanita Tali Belakang",
+    "category": "Fashion",
+    "kind": "produk",
+    "price": 165000,
+    "price_is_from": false,
+    "description": "Sepatu flat empuk untuk dipakai seharian. Ukuran 36 sampai 41.",
+    "images": [
+     "sepatu-flat-wanita-tali-belakang-1.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "kriya",
+  "name": "Kriya Anyaman Lestari",
+  "category": "Lainnya",
+  "city": "Yogyakarta",
+  "description": "Kerajinan tangan dari perajin desa binaan alumni: anyaman, keramik, dan sabun buatan sendiri.",
+  "service_area": "Jawa dan Bali; luar pulau sesuai ongkos kirim",
+  "open_hours": "Senin–Sabtu 08.00–16.00 WIB",
+  "bank_name": "BRI",
+  "pesantren": "Pondok Pesantren Contoh Darussalam",
+  "logo": "logo-kriya.webp",
+  "products": [
+   {
+    "name": "Keranjang Rotan Gantung",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 68000,
+    "price_is_from": false,
+    "description": "Keranjang rotan anyaman tangan untuk bumbu, tanaman, atau pernak-pernik.",
+    "images": [
+     "keranjang-rotan-gantung-1.webp"
+    ]
+   },
+   {
+    "name": "Set Wadah Anyaman Warna",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 110000,
+    "price_is_from": false,
+    "description": "Wadah anyaman warna-warni, bisa ditumpuk. Satu set isi 5.",
+    "images": [
+     "set-wadah-anyaman-warna-1.webp"
+    ]
+   },
+   {
+    "name": "Sabun Batang Buatan Tangan isi 4",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 42000,
+    "price_is_from": false,
+    "description": "Sabun gliserin warna ceria dengan wangi lembut. Cocok untuk hampers.",
+    "images": [
+     "sabun-batang-buatan-tangan-isi-4-1.webp",
+     "sabun-batang-buatan-tangan-isi-4-2.webp"
+    ]
+   },
+   {
+    "name": "Mangkuk Keramik Glasir",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 38000,
+    "price_is_from": false,
+    "description": "Mangkuk keramik bakar tinggi, aman untuk makanan. Harga per buah.",
+    "images": [
+     "mangkuk-keramik-glasir-1.webp"
+    ]
+   },
+   {
+    "name": "Guci Hias Ukir",
+    "category": "Lainnya",
+    "kind": "produk",
+    "price": 275000,
+    "price_is_from": false,
+    "description": "Guci hias berukir untuk ruang tamu, tinggi sekitar 30 cm. Dikirim dengan peti pelindung.",
+    "images": [
+     "guci-hias-ukir-1.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "studio",
+  "name": "Studio Karya Alumni",
+  "category": "Jasa",
+  "city": "Surabaya",
+  "description": "Jasa desain, jahit, dan ukir oleh alumni. Konsultasi dulu, harga disepakati sebelum dikerjakan.",
+  "service_area": "Surabaya dan sekitarnya; desain melayani daring",
+  "open_hours": "Senin–Sabtu 09.00–17.00 WIB",
+  "bank_name": "Bank Jatim Syariah",
+  "pesantren": "Pondok Pesantren Contoh Al-Falah",
+  "logo": "logo-studio.webp",
+  "products": [
+   {
+    "name": "Jasa Desain Logo dan Kemasan",
+    "category": "Jasa",
+    "kind": "jasa",
+    "price": 250000,
+    "price_is_from": true,
+    "description": "Dua konsep awal dan dua kali revisi. File siap cetak dikirim lewat email.",
+    "images": [
+     "jasa-desain-logo-dan-kemasan-1.webp",
+     "jasa-desain-logo-dan-kemasan-2.webp"
+    ]
+   },
+   {
+    "name": "Jasa Jahit Seragam dan Permak",
+    "category": "Jasa",
+    "kind": "jasa",
+    "price": 35000,
+    "price_is_from": true,
+    "description": "Permak, pasang resleting, sampai jahit seragam majelis. Harga mengikuti tingkat kesulitan.",
+    "images": [
+     "jasa-jahit-seragam-dan-permak-1.webp"
+    ]
+   },
+   {
+    "name": "Jasa Ukir Papan Nama Kayu",
+    "category": "Jasa",
+    "kind": "jasa",
+    "price": 180000,
+    "price_is_from": true,
+    "description": "Ukiran tangan di kayu jati untuk papan nama rumah, mushala, atau kantor.",
+    "images": [
+     "jasa-ukir-papan-nama-kayu-1.webp",
+     "jasa-ukir-papan-nama-kayu-2.webp"
+    ]
+   },
+   {
+    "name": "Jasa Kaligrafi Dekorasi Dinding",
+    "category": "Jasa",
+    "kind": "jasa",
+    "price": 200000,
+    "price_is_from": true,
+    "description": "Kaligrafi sesuai pesanan untuk rumah dan mushala. Ukuran dan gaya didiskusikan dulu.",
+    "images": [
+     "jasa-kaligrafi-dekorasi-dinding-1.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "ilmu",
+  "name": "Rumah Ilmu Santri",
+  "category": "Pendidikan",
+  "city": "Bogor",
+  "description": "Bimbingan belajar, les mengaji, dan paket buku bekas pilihan yang masih bagus.",
+  "service_area": "Kota Bogor; kelas daring seluruh Indonesia",
+  "open_hours": "Setiap hari 07.00–20.00 WIB",
+  "bank_name": "BSI",
+  "pesantren": "Pondok Pesantren Contoh Al-Ikhlas",
+  "logo": "logo-ilmu.webp",
+  "products": [
+   {
+    "name": "Paket Buku Bacaan Pilihan",
+    "category": "Pendidikan",
+    "kind": "produk",
+    "price": 95000,
+    "price_is_from": false,
+    "description": "Lima buku bacaan bekas pilihan, bersih dan lengkap halamannya.",
+    "images": [
+     "paket-buku-bacaan-pilihan-1.webp",
+     "paket-buku-bacaan-pilihan-2.webp"
+    ]
+   },
+   {
+    "name": "Les Tahsin Privat per Bulan",
+    "category": "Pendidikan",
+    "kind": "jasa",
+    "price": 200000,
+    "price_is_from": false,
+    "description": "Delapan pertemuan per bulan, satu guru satu murid, daring atau datang ke rumah.",
+    "images": [
+     "les-tahsin-privat-per-bulan-1.webp"
+    ]
+   },
+   {
+    "name": "Bimbel Matematika SMP Daring",
+    "category": "Pendidikan",
+    "kind": "jasa",
+    "price": 150000,
+    "price_is_from": false,
+    "description": "Delapan sesi daring per bulan dalam kelompok kecil, lengkap dengan latihan soal.",
+    "images": [
+     "bimbel-matematika-smp-daring-1.webp"
+    ]
+   },
+   {
+    "name": "Kelas Komputer Dasar untuk Pemula",
+    "category": "Pendidikan",
+    "kind": "jasa",
+    "price": 175000,
+    "price_is_from": false,
+    "description": "Belajar mengetik, dokumen, dan lembar kerja dalam enam pertemuan.",
+    "images": [
+     "kelas-komputer-dasar-untuk-pemula-1.webp"
+    ]
+   }
+  ]
+ }
+]

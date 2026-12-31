@@ -15,7 +15,8 @@ forbis/
 Python 3.13 dengan `uv` (belum terpasang di mesin dev), Node 26 dengan pnpm 11. Versi pustaka dikunci lockfile.
 
 - Backend: fastapi, uvicorn, pydantic-settings, sqlalchemy, alembic, httpx, cryptography, pyotp, pillow, python-multipart, fpdf2, tzdata. Dev: pytest, pytest-cov, ruff, mypy, pip-audit.
-- Frontend: SvelteKit, TypeScript, Tailwind 4, shadcn-svelte, sveltekit-superforms, zod, openapi-typescript. Dev: vitest, playwright, eslint, prettier.
+- Frontend: SvelteKit 3, TypeScript, Tailwind 4, shadcn-svelte, `@hey-api/openapi-ts` (`openapi-typescript` sudah tidak dirawat). Three.js untuk hero beranda. Tanpa superforms/Zod. Playwright belum dipasang.
+- `@lucide/svelte` dikunci: 1.97.0 terbit dalam keadaan rusak.
 
 ## Environment
 Wajib kosong berarti gagal start.
@@ -45,8 +46,8 @@ Wajib kosong berarti gagal start.
 | `migrate` | `alembic upgrade head` |
 | `seed` | `python -m app.cli seed` (aman diulang) |
 | `dev` | uvicorn `:8000`, `pnpm dev` `:5173`, `python -m app.jobs` |
-| `check` | semua langkah CI |
-| `types` | dump OpenAPI lalu `openapi-typescript` ke `src/lib/api/schema.d.ts` |
+| `check` | semua langkah CI (`check-backend`, `check-types`, `check-web`) |
+| `types` | dump OpenAPI lalu `openapi-ts` ke `frontend/src/lib/api/` |
 
 CLI: `seed`, `create-admin --email --name --role` (idempoten; mencetak URI TOTP sekali; juga mendaftarkan TOTP admin yang dibuat lewat API), `admin-session --email` (darurat), `healthcheck-jobs`, `reset-totp --email`, `publish-agreement --version` (menolak bila ada isian kosong), `rotate-keys`, `dump-openapi`.
 
@@ -89,14 +90,15 @@ Kategori: Makanan, Fashion, Jasa, Pendidikan, Lainnya. Tarif infaq (500), auto-s
   --primary: #0F6B4F;     --primary-foreground: #FFFFFF;
   --secondary: #EDE8DC;   --secondary-foreground: #1C2420;
   --muted: #EFEBE2;       --muted-foreground: #56615B;
-  --accent: #C9A227;      --accent-foreground: #1C2420;
+  --accent: #EFEBE2;      --accent-foreground: #1C2420;  /* hover shadcn */
+  --gold: #C9A227;        /* emas: hiasan */
   --destructive: #B42318; --destructive-foreground: #FFFFFF;
   --warning: #F5E6B3;     --warning-foreground: #7A5C00;
-  --border: #E3DED2;      --input: #E3DED2;  --ring: #0F6B4F;
+  --border: #E3DED2;      --input: #857F72;  --ring: #0F6B4F;  /* tepi input butuh 3:1 */
   --radius: 0.75rem;
 }
 ```
-Dipetakan lewat `@theme inline`. Font Plus Jakarta Sans (400, 600, 700) dan Amiri di `static/fonts/` beserta lisensinya.
+Dipetakan lewat `@theme inline`; kontrasnya diuji `theme.spec.ts`. Font Plus Jakarta Sans dari `@fontsource-variable` (ikut dibundel, tanpa CDN); Amiri ditambahkan saat ada teks Arab.
 
 ## Template email
 `otp`, `mitra_perlu_perbaikan`, `mitra_ditolak`, `mitra_disetujui`, `perjanjian_selesai`, `admin_mitra_baru`, `pengingat_draf`. Template order, uang, dan tiket menyusul di fasenya. Bahasa Indonesia, teks dan HTML.
@@ -104,8 +106,8 @@ Dipetakan lewat `@theme inline`. Font Plus Jakarta Sans (400, 600, 700) dan Amir
 ## Fase 0: selesai bila
 - [x] `git init`, struktur, `Makefile`, `.env.example`, `.gitignore`.
 - [x] Backend: settings, koneksi DB dengan PRAGMA, `UTCDateTime`, format error, `X-Request-ID`, `operationId` stabil, `healthz`, migrasi kosong, satu test.
-- [ ] Frontend: token desain, layout responsif, `server/api.ts`, tipe dari OpenAPI.
-- [ ] Prototipe beranda, bayar, dan wizard di ponsel, tablet, laptop disetujui.
+- [x] Frontend: token desain, layout responsif, `server/api.ts`, tipe dari OpenAPI.
+- [ ] Tampilan beranda, bayar, dan wizard di ponsel, tablet, laptop disetujui (kini halaman asli, bukan prototipe).
 - [ ] `make check` dan CI hijau.
 
 ## Fase 1: urutan

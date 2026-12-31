@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.routing import APIRoute
+from fastapi.staticfiles import StaticFiles
 
 from app import files_router, system
 from app.auth.router import router as auth_router
@@ -111,4 +112,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         support_router,
     ):
         app.include_router(router)
+    # Production serves /media from Caddy; this is only for local development.
+    if settings.env == "local":
+        app.mount("/media", StaticFiles(directory=settings.media_dir, check_dir=False))
     return app

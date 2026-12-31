@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /akun
+Disallow: /admin
+Disallow: /toko
+Disallow: /pesanan
+Disallow: /checkout
+Disallow: /keranjang
+Disallow: /tiket
+Disallow: /berkas

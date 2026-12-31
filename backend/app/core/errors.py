@@ -61,6 +61,37 @@ def error_response(
     return JSONResponse(body, status_code=status, headers=headers)
 
 
+# Forms show these next to the field, so the common Pydantic errors need Indonesian.
+VALIDATION_MESSAGES = {
+    "missing": "Wajib diisi",
+    "string_too_short": "Minimal {min_length} karakter",
+    "string_too_long": "Maksimal {max_length} karakter",
+    "string_pattern_mismatch": "Format tidak sesuai",
+    "int_parsing": "Harus berupa angka",
+    "int_type": "Harus berupa angka",
+    "greater_than": "Harus lebih dari {gt}",
+    "greater_than_equal": "Minimal {ge}",
+    "less_than": "Harus kurang dari {lt}",
+    "less_than_equal": "Maksimal {le}",
+    "too_short": "Minimal {min_length} pilihan",
+    "too_long": "Maksimal {max_length} pilihan",
+    "enum": "Pilihan tidak dikenal",
+    "literal_error": "Pilihan tidak dikenal",
+    "date_from_datetime_parsing": "Tanggal tidak valid",
+    "date_parsing": "Tanggal tidak valid",
+    "bool_parsing": "Pilihan tidak dikenal",
+    "extra_forbidden": "Isian ini tidak dikenal",
+}
+
+
+def validation_message(error: Mapping[str, Any]) -> str:
+    if error["type"] == "value_error":
+        # Our own validators already write Indonesian; Pydantic adds an English prefix.
+        return str(error["msg"]).removeprefix("Value error, ")
+    template = VALIDATION_MESSAGES.get(error["type"], "Isian tidak valid")
+    return template.format(**error.get("ctx", {}))
+
+
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def app_error(_: Request, exc: AppError) -> JSONResponse:
@@ -74,12 +105,11 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         # Submitted values are never echoed back.
-        # shortcut: messages are Pydantic's English; translate when the web forms show them.
         details: dict[str, list[str]] = {}
         for error in exc.errors():
             location = error["loc"]
             field = ".".join(str(part) for part in location[1:]) or str(location[0])
-            details.setdefault(field, []).append(error["msg"])
+            details.setdefault(field, []).append(validation_message(error))
         return error_response(422, "VALIDATION_ERROR", "Data tidak valid", details)
 
     @app.exception_handler(OperationalError)

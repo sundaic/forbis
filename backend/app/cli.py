@@ -12,6 +12,7 @@ from cryptography.fernet import Fernet
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import demo
 from app.core import crypto, legal
 from app.core.audit import audit
 from app.core.auth import revoke_sessions
@@ -180,7 +181,7 @@ def main(argv: list[str] | None = None) -> None:
     publish = commands.add_parser("publish-agreement")
     publish.add_argument("--days", type=int, default=30)
     publish.add_argument("--allow-draft", action="store_true")
-    for name in ("rotate-keys", "healthcheck-jobs", "dump-openapi"):
+    for name in ("rotate-keys", "healthcheck-jobs", "dump-openapi", "seed-demo"):
         commands.add_parser(name)
     args = parser.parse_args(argv)
 
@@ -206,6 +207,10 @@ def main(argv: list[str] | None = None) -> None:
         match args.command:
             case "seed":
                 seed(session)
+            case "seed-demo":
+                seed(session)
+                session.flush()
+                print(f"{demo.seed_demo(session, settings)} produk demo ditambahkan")
             case "create-admin":
                 print(create_admin(session, settings, args.email, args.name, args.role))
             case "reset-totp":

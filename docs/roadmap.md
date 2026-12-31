@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: **backend fase 0 sampai 6 sudah dibangun** (frontend belum). Berurutan; tiap fase selesai bila kriterianya lulus beserta test-nya, termasuk kasus terkait di `kasus.md`. Fase di bawah adalah pecahan MVP; isi V2 dan V3 ada di `fitur.md`.
+Status: **backend fase 0 sampai 6 dan halaman web fase 0 sampai 5 sudah dibangun**; deploy web, Playwright, dan uji pengguna belum. Berurutan; tiap fase selesai bila kriterianya lulus beserta test-nya, termasuk kasus terkait di `kasus.md`. Fase di bawah adalah pecahan MVP; isi V2 dan V3 ada di `fitur.md`.
 
 | Fase | Isi | Selesai bila |
 |---|---|---|

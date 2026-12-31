@@ -8,7 +8,7 @@ frontend/src/
   hooks.server.ts      sesi, guard rute, header keamanan
   lib/
     server/api.ts      satu-satunya pemanggil FastAPI
-    api/schema.d.ts    dibangkitkan openapi-typescript
+    api/               klien dan tipe, dibangkitkan @hey-api/openapi-ts (`make types`)
     components/ui/     shadcn-svelte
     components/        komponen aplikasi, per fitur
     format.ts          rupiah, tanggal WIB
@@ -18,9 +18,9 @@ frontend/src/
 ## Rute
 | Area | Rute |
 |---|---|
-| Publik | `/`, `/katalog`, `/produk/[slug]`, `/usaha/[slug]`, `/infaq`, `/tentang`, `/privasi`, `/syarat`, `/bantuan` |
+| Publik | `/`, `/katalog`, `/produk/[slug]`, `/usaha/[slug]`, `/keranjang`, `/infaq`, `/tentang`, `/cara-belanja`, `/privasi`, `/syarat`, `/bantuan`, `/sitemap.xml` |
 | Auth | `/masuk`, `/daftar` (keduanya diakhiri langkah kode OTP) |
-| Pembeli | `/pesanan`, `/pesanan/baru`, `/pesanan/[id]`, `/pesanan/[id]/bayar`, `/pesanan/[id]/komplain`, `/pesanan/[id]/refund`, `/pesanan/[id]/bukti`, `/akun`, `/akun/perangkat`, `/tiket`, `/tiket/baru`, `/tiket/[id]` |
+| Pembeli | `/checkout`, `/pesanan`, `/pesanan/[id]`, `/pesanan/[id]/bayar`, `/pesanan/[id]/komplain`, `/pesanan/[id]/refund`, `/pesanan/[id]/bukti`, `/akun`, `/akun/perangkat`, `/tiket`, `/tiket/baru`, `/tiket/[id]` |
 | Penjual | `/toko/daftar`, `/toko`, `/toko/produk`, `/toko/produk/[id]`, `/toko/pesanan`, `/toko/pesanan/[id]`, `/toko/saldo`, `/toko/pengaturan`, `/toko/perjanjian` |
 | Admin | `/admin`, `/admin/pengguna`, `/admin/usaha`, `/admin/produk`, `/admin/kategori`, `/admin/laporan`, `/admin/komplain`, `/admin/refund`, `/admin/pencairan`, `/admin/infaq`, `/admin/rekonsiliasi`, `/admin/pesanan`, `/admin/bukti-bayar`, `/admin/ekspor`, `/admin/tiket`, `/admin/perjanjian`, `/admin/pengaturan`, `/admin/audit` |
 
@@ -30,17 +30,25 @@ Admin juga punya `/admin/pembayaran`, `/admin/webhook`, `/admin/ledger`, `/admin
 
 ## Data dan form
 - Baca lewat `+page.server.ts` `load`; tulis lewat form actions. Tidak ada `fetch` ke FastAPI dari browser.
-- Form: sveltekit-superforms + Zod + komponen Form shadcn-svelte. Tetap jalan tanpa JavaScript. Validasi di server FastAPI tetap penentu; error per field dipetakan kembali ke form.
+- Form: form action bawaan SvelteKit dengan `{@attach enhance(busy)}`, tanpa superforms/Zod. Tetap jalan tanpa JavaScript. FastAPI satu-satunya validator; pesan per kolom ditampilkan lewat `Field`.
 - Filter, pencarian, dan halaman katalog disimpan di URL.
+- Keranjang disimpan di cookie (`slug`, `qty`); harga selalu diambil ulang dari API. Satu checkout per toko.
 - State global seminimal mungkin: data dari `load`, state lokal dengan `$state`/`$derived`. Jangan simpan data pengguna di variabel modul server (bocor antar permintaan).
 
 ## Sesi dan keamanan
 - Cookie sesi `HttpOnly`, `Secure`, `SameSite=Lax`.
 - Guard rute di `hooks.server.ts`; guard di `+layout.server.ts` saja tidak melindungi form actions.
+- Berkas privat lewat `/berkas/[id]` (API yang memutuskan hak akses).
 - CSRF: pengecekan origin bawaan SvelteKit, set `ORIGIN` di produksi.
-- CSP lewat `kit.csp`; `img-src` mengizinkan `https://app.buatqris.site` untuk gambar QR.
+- CSP lewat opsi `csp` di `vite.config.ts` (SvelteKit 3); `img-src` mengizinkan `https://app.buatqris.site` untuk gambar QR.
 - Konten dari pengguna tidak dirender dengan `{@html}`.
 - adapter-node: naikkan `BODY_SIZE_LIMIT` (bawaan 512 KB, upload foto akan gagal) dan set `ADDRESS_HEADER` supaya IP asli terbaca.
+
+## Umpan balik
+- Hasil aksi: `FormMessage` (tanpa JavaScript tampil di tempat, dengan JavaScript jadi toast lewat `lib/toast.svelte.ts`). Sukses hilang sendiri; galat menetap sampai ditutup, dikirim ulang, atau pindah halaman.
+- Kirim form: `{@attach enhance(busy)}` memberi spinner, mengunci tombol, mempertahankan isian bila koneksi gagal, dan memfokuskan kolom yang salah.
+- Pindah halaman: bilah loading di atas. Offline: pemberitahuan.
+- Aksi permanen wajib konfirmasi; daftar punya keadaan kosong dan gagal yang berbeda.
 
 ## Halaman bayar
 - Tampilkan QR (`qr_url`), `total_amount` besar dengan tombol salin, rincian biaya, hitung mundur.
@@ -55,10 +63,13 @@ Admin juga punya `/admin/pembayaran`, `/admin/webhook`, `/admin/ledger`, `/admin
 Warna, tipografi, layar kunci, dan gerbang kualitas ada di `ui-ux.md`.
 - Mobile first mulai lebar 320 px; aturan responsif per perangkat ada di `ui-ux.md`.
 - Saat implementasi CSS, cek dulu panduan web modern (skill `modern-web-guidance`).
-- Komponen: Button, Card, Input, Form, Select, Dialog, Alert Dialog (aksi yang tidak bisa dibatalkan), Sheet, Table, Badge (status order), Pagination, Skeleton, Sonner, Empty.
-- Setiap daftar punya keadaan loading, kosong, dan gagal. `+error.svelte` untuk 404/500.
+- Komponen bersama di `lib/components`; dari shadcn-svelte hanya yang dipakai (Button, Badge). Konfirmasi aksi permanen memakai `<details>` supaya jalan tanpa JavaScript.
+- Setiap daftar punya keadaan kosong dan gagal. `+error.svelte` untuk 404/500.
 - Tombol submit nonaktif saat proses, mencegah kirim ganda.
 - Warna brand diatur lewat token tema; tanpa mode gelap di MVP.
+
+## Adegan 3D
+Hanya di beranda (`hero-scene.ts`, Three.js): material PBR dengan pantulan ruang studio yang dibangkitkan di perangkat, medali bintang berukir, kartu foto berbevel, dan bayangan kontak. Dimuat belakangan setelah halaman bisa dipakai; tidak jalan bila `prefers-reduced-motion`, hemat data, atau tanpa WebGL (kolase foto yang sama tetap tampil); berhenti saat tidak terlihat. Jangan menambah 3D di halaman transaksi.
 
 ## Aksesibilitas, SEO, performa
 - WCAG 2.2 AA: label form, fokus terlihat, navigasi keyboard, kontras, target sentuh, status tidak hanya lewat warna.
@@ -67,6 +78,15 @@ Warna, tipografi, layar kunci, dan gerbang kualitas ada di `ui-ux.md`.
 - Target di 4G ponsel: LCP < 2,5 detik, INP < 200 ms, CLS < 0,1. Gambar WebP berukuran pas, punya `width`/`height`, lazy di bawah lipatan.
 
 ## Test
-- Vitest: format rupiah, skema Zod, logika komponen.
+- Vitest: format rupiah, kontras tema, keranjang, klien API, helper tiap area.
 - Playwright: daftar → verifikasi usaha → order → bayar (BuatQris palsu) → selesai, di viewport ponsel, tablet, dan desktop; plus cek aksesibilitas axe dan tidak ada scroll horizontal di 320 px.
 - CI: `svelte-check`, ESLint, Prettier, build.
+
+## Aturan kerja
+- Browser tidak memanggil FastAPI. `load` dan form actions memakai `apiClient(event)`; ia membawa sesi dan IP pengunjung.
+- Tipe tidak ditulis tangan: ubah backend, `make types`, commit hasilnya. CI menolak bila berbeda.
+- Guard rute di `hooks.server.ts`; kegagalan selain 401 saat memeriksa akun ditampilkan sebagai galat, bukan dianggap keluar.
+- Foto contoh dan lisensinya ada di `backend/demo/CREDITS.md`.
+
+## Status
+Halaman publik, akun, belanja, pusat toko, dan panel admin sudah dibangun (roadmap F0 sampai F5 di sisi web). Belum: deploy web (`Dockerfile.web`, layanan di compose dan Caddy, `ORIGIN`, `BODY_SIZE_LIMIT=6M`, `ADDRESS_HEADER`), Playwright + axe, `sitemap` di `robots.txt` setelah domain ada, dan uji pengguna.

@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* No dark mode in the MVP; this stops the components' dark: classes from following the OS. */
+@custom-variant dark (&:is(.dark *));
+
+/* Contrast of these pairs is checked by src/lib/theme.spec.ts. */
+:root {
+	color-scheme: light;
+	--background: #fbf9f4;
+	--foreground: #1c2420;
+	--card: #ffffff;
+	--card-foreground: #1c2420;
+	--popover: #ffffff;
+	--popover-foreground: #1c2420;
+	--primary: #0f6b4f;
+	--primary-foreground: #ffffff;
+	--secondary: #ede8dc;
+	--secondary-foreground: #1c2420;
+	--muted: #efebe2;
+	--muted-foreground: #56615b;
+	/* shadcn uses accent for hover surfaces, so the brand gold is its own token. */
+	--accent: #efebe2;
+	--accent-foreground: #1c2420;
+	--gold: #c9a227;
+	--warning: #f5e6b3;
+	--warning-foreground: #7a5c00;
+	--destructive: #b42318;
+	--destructive-foreground: #ffffff;
+	--border: #e3ded2;
+	/* Darker than --border: form field edges need 3:1 (WCAG 1.4.11). */
+	--input: #857f72;
+	--ring: #0f6b4f;
+	--radius: 0.75rem;
+}
+
+@theme inline {
+	--font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-gold: var(--gold);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		@apply font-sans;
+		/* Keeps focused elements clear of the fixed bottom bar (WCAG 2.4.11). */
+		scroll-padding-top: 9rem;
+		scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+	}
+	body {
+		@apply bg-background text-foreground;
+		overflow-wrap: break-word;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	p {
+		text-wrap: pretty;
+	}
+}
+
+/* Phones are compact: everything rem-based shrinks together. Inputs stay 16px (unlayered, so it
+   beats the utility classes) or iOS zooms on focus. */
+@media (max-width: 639px) {
+	html {
+		font-size: 87.5%;
+		scroll-padding-top: 4rem;
+	}
+	input:not([type='checkbox'], [type='radio']),
+	select,
+	textarea {
+		font-size: 16px;
+	}
+}
+
+/* Fingers need 44px; a mouse pointer keeps the compact component sizes. */
+@media (pointer: coarse) {
+	:where(
+		button,
+		select,
+		textarea,
+		input:not([type='checkbox'], [type='radio']),
+		[data-slot='button']
+	) {
+		min-block-size: 2.75rem;
+	}
+}
+
+/* Any submit button being sent (see lib/forms.ts). */
+[aria-busy='true'] {
+	cursor: progress;
+}
+
+[aria-busy='true']::before {
+	content: '';
+	flex: none;
+	width: 1em;
+	height: 1em;
+	margin-inline-end: 0.4rem;
+	border: 2px solid currentcolor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: spin 0.7s linear infinite;
+}
+
+/* Top bar while the next page loads; invisible for quick navigations. */
+.nav-progress {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: 60;
+	height: 3px;
+	width: 100%;
+	transform-origin: left;
+	background: var(--gold);
+	animation: nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.12s both;
+}
+
+@keyframes nav-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(0.95);
+	}
+}
+
+/* Sections rise into view while scrolling; browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal {
+			animation: reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 20%;
+		}
+	}
+}
+
+@keyframes reveal {
+	from {
+		opacity: 0.6;
+		translate: 0 1.5rem;
+	}
+}
+
+/* Faint eight-pointed stars for dark green panels, on their own layer so gradients survive. */
+.pattern-stars {
+	position: relative;
+	isolation: isolate;
+}
+
+.pattern-stars::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23ffffff' stroke-opacity='.07'%3E%3Cpath d='M18 18h20v20H18z'/%3E%3Cpath d='M28 14l14 14-14 14-14-14z'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

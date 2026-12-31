@@ -8,7 +8,7 @@ from pydantic import BaseModel, ValidationError
 from sqlalchemy.exc import OperationalError
 
 from app.core.config import Settings
-from app.core.errors import AppError
+from app.core.errors import AppError, validation_message
 from app.main import create_app
 
 
@@ -143,3 +143,30 @@ def test_missing_env_refuses_to_start(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_media_is_served_by_the_api_only_in_local(client: TestClient, settings: Settings) -> None:
+    (settings.media_dir / "products").mkdir(parents=True)
+    (settings.media_dir / "products" / "a.webp").write_bytes(b"img")
+
+    assert client.get("/media/products/a.webp").content == b"img"
+    assert client.get("/media/../private/x").status_code == 404
+
+
+@pytest.mark.parametrize(
+    ("error", "message"),
+    [
+        ({"type": "missing", "msg": "Field required"}, "Wajib diisi"),
+        (
+            {"type": "string_too_short", "msg": "x", "ctx": {"min_length": 2}},
+            "Minimal 2 karakter",
+        ),
+        (
+            {"type": "value_error", "msg": "Value error, Nomor HP tidak valid"},
+            "Nomor HP tidak valid",
+        ),
+        ({"type": "something_new", "msg": "English"}, "Isian tidak valid"),
+    ],
+)
+def test_validation_messages_are_indonesian(error: dict[str, Any], message: str) -> None:
+    assert validation_message(error) == message

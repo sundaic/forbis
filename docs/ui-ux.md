@@ -17,7 +17,7 @@
 | background | `#FBF9F4` krem | latar | |
 | foreground | `#1C2420` | teks | 15,09 |
 | muted-foreground | `#56615B` | teks sekunder | 6,13 |
-| accent | `#C9A227` emas | hiasan, label, teks gelap di atasnya | 6,56 |
+| gold | `#C9A227` emas | hiasan, label, teks gelap di atasnya | 6,56 |
 | warning-text | `#7A5C00` | peringatan | 5,94 |
 | destructive | `#B42318` | hapus, gagal | 6,25 |
 
@@ -25,8 +25,9 @@ Semua pasangan teks di atas lolos WCAG AA. Emas tidak dipakai sebagai warna teks
 
 ## Tipografi dan ruang
 - Plus Jakarta Sans untuk semua; Amiri hanya untuk teks Arab. Font disimpan sendiri (CSP).
-- Teks dasar 16 px (input juga, supaya iOS tidak zoom); skala 14/16/18/20/24/32, judul memakai `clamp()`. Angka uang `tabular-nums`.
-- Kelipatan 4 px; radius 12 px; target sentuh minimal 44 px.
+- Teks dasar 16 px, 14 px di ponsel (input selalu 16 px supaya iOS tidak zoom); skala 14/16/18/20/24/32, judul memakai `clamp()`. Angka uang `tabular-nums`.
+- Kelipatan 4 px; radius 12 px; target sentuh minimal 44 px di tablet ke atas.
+- **Ponsel dibuat ringkas** (< 640 px): ukuran dasar 14 px (input tetap 16 px), target sentuh sekitar 35 sampai 40 px (WCAG 2.2 AA mensyaratkan 24 px), header satu baris, keterangan pelengkap disembunyikan, angka dan pintasan berjajar.
 
 ## Responsif
 Dirancang dari ponsel, lalu diperluas. Tanpa scroll horizontal mulai lebar **320 px**.

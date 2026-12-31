@@ -2,7 +2,7 @@
 
 Katalog dan transaksi usaha (produk/jasa) alumni santri pesantren, nantinya juga UMKM umum. Platform gratis; 5% dari nilai barang/jasa disalurkan sebagai infaq/wakaf.
 
-Status: backend (`backend/`) selesai dan teruji; frontend (`frontend/`) belum dibuat. Ikuti `docs/roadmap.md`.
+Status: backend (`backend/`) selesai dan teruji; halaman web (`frontend/`) untuk publik, pembeli, penjual, dan admin sudah dibangun; deploy web dan Playwright belum. Ikuti `docs/frontend.md` dan `docs/roadmap.md`.
 
 Perintah: `make setup`, `make seed`, `make dev`, `make jobs`, `make check`. Admin pertama: `cd backend && uv run python -m app.cli create-admin --email <e> --name <n>`, lalu `publish-agreement --allow-draft` (lokal).
 
