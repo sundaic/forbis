@@ -42,7 +42,7 @@
 </div>
 
 <header
-	class="sticky top-0 z-30 border-b bg-card/90 pt-[env(safe-area-inset-top)] backdrop-blur-md"
+	class="site-header sticky top-0 z-30 border-b bg-card/90 pt-[env(safe-area-inset-top)] backdrop-blur-md"
 >
 	<div class="mx-auto flex max-w-7xl items-center gap-2 px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2.5">
 		<a href="/" class="flex min-h-11 shrink-0 items-center"><Logo compact /></a>
@@ -60,13 +60,13 @@
 				type="search"
 				maxlength={100}
 				value={page.url.pathname === '/katalog' ? (page.url.searchParams.get('q') ?? '') : ''}
-				placeholder="Cari di Forbis…"
+				placeholder="Cari…"
 				class="min-h-10 w-full min-w-0 rounded-full bg-transparent px-3 outline-none sm:min-h-11 sm:px-4"
 			/>
 			<button
 				type="submit"
 				aria-label="Cari"
-				class="m-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground sm:m-1 sm:size-9"
+				class="flat m-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground sm:m-1 sm:size-9"
 			>
 				<Search class="size-4" aria-hidden="true" />
 			</button>

@@ -2,7 +2,7 @@
 	import type { AdminForm } from '#lib/components/admin/types.js';
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
-	import { ArrowLeft, Store } from '@lucide/svelte';
+	import { ArrowLeft, Store, UserRound } from '@lucide/svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
@@ -21,6 +21,7 @@
 	const anonymized = $derived(account.email.startsWith('deleted+'));
 	const self = $derived(account.email === data.ownEmail);
 	const role = $derived(ROLE_LABELS[account.role as keyof typeof ROLE_LABELS] ?? account.role);
+	import Section from '#lib/components/admin/Section.svelte';
 </script>
 
 <PageHeader title={account.name} description={account.email} noindex>
@@ -46,8 +47,7 @@
 </div>
 
 <div class="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">
-	<section class="rounded-2xl border bg-card p-4 sm:p-6">
-		<h2 class="mb-3 text-lg font-bold">Akun</h2>
+	<Section title="Akun" icon={UserRound}>
 		<Facts
 			items={[
 				['Nomor HP', account.phone],
@@ -70,10 +70,13 @@
 				<StatusBadge kind="business" value={account.business.status} />
 			</p>
 		{/if}
-	</section>
+	</Section>
 
 	{#if !anonymized}
-		<aside aria-label="Tindakan" class="flex flex-col gap-3">
+		<aside
+			aria-label="Tindakan"
+			class="flex min-w-0 flex-col gap-2 xl:sticky xl:top-28 xl:max-h-[calc(100dvh-8rem)] xl:overflow-y-auto"
+		>
 			<h2 class="text-lg font-bold">Tindakan</h2>
 			<ActionForm id="edit" action="?/edit" title="Ubah nama atau nomor" submit="Simpan" {form}>
 				{#snippet children(state: AdminForm)}

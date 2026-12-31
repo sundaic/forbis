@@ -18,7 +18,10 @@
 </script>
 
 {#if visible}
-	<section class="space-y-3 rounded-2xl border bg-card p-4 sm:p-6" aria-label="Tindakan">
+	<section
+		class="space-y-2 rounded-2xl border bg-card p-3 shadow-sm sm:space-y-3 sm:rounded-3xl sm:p-6"
+		aria-label="Tindakan"
+	>
 		{#if needsAccount}
 			<p class="text-sm font-semibold">Isi rekening tujuan supaya danamu bisa dikembalikan.</p>
 		{/if}

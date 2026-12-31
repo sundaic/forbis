@@ -6,10 +6,6 @@ Licences: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · Public D
 
 | File | Author | Licence | Source |
 |---|---|---|---|
-| `frontend/static/img/hero-1.webp` | Skitter Photo | CC0 1.0 | https://stocksnap.io/photo/cookies-candy-54A30A2537 |
-| `frontend/static/img/hero-2.webp` | Juhele_CZ | Public Domain Dedication (CC0) | https://www.flickr.com/photos/96541566@N06/52603515045/ |
-| `frontend/static/img/hero-3.webp` | starhandarts | CC BY 2.0 | https://www.flickr.com/photos/7898902@N05/15287142411/ |
-| `frontend/static/img/hero-4.webp` | luigig | CC BY 2.0 | https://www.flickr.com/photos/luigi_and_linda/2355177796/ |
 | `frontend/static/img/category-makanan.webp` | goodiesfirst | CC BY 2.0 | https://www.flickr.com/photos/scaredykat/3108180572/ |
 | `frontend/static/img/category-fashion.webp` | King Chung Huang | CC BY 2.0 | https://www.flickr.com/photos/kinghuang/3172003953/ |
 | `frontend/static/img/category-jasa.webp` | tsuacctnt | CC BY 2.0 | https://www.flickr.com/photos/cedwardmoran/633158834/ |

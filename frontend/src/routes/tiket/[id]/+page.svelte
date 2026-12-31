@@ -9,6 +9,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import Mascot from '#lib/mascot/Mascot.svelte';
 	import { busy } from '#lib/forms.js';
 	import { formatWib } from '#lib/format.js';
 	import type { PageProps } from './$types';
@@ -35,23 +36,35 @@
 			{const mine = $derived(message.author_role === 'pengguna')}
 			<li
 				class={[
-					'max-w-[90%] rounded-2xl border p-4 sm:max-w-[75%]',
-					mine ? 'self-end border-primary/30 bg-primary/10' : 'self-start bg-card'
+					'flex max-w-[90%] items-end gap-2 sm:max-w-[75%]',
+					mine ? 'self-end' : 'self-start'
 				]}
 			>
-				<p class="mb-1 text-xs font-bold text-muted-foreground">
-					{mine ? 'Kamu' : 'Tim Forbis'} · {formatWib(message.created_at)}
-				</p>
-				<p class="break-words whitespace-pre-wrap">{message.body}</p>
-				{#if message.file_id}
-					<a
-						href={`/berkas/${message.file_id}`}
-						target="_blank"
-						class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline"
-					>
-						<Paperclip class="size-4" aria-hidden="true" /> Lihat lampiran
-					</a>
+				{#if !mine}
+					<span class="shrink-0 rounded-full bg-primary/10 max-sm:hidden">
+						<Mascot pose="santriwati-wave" class="size-10" />
+					</span>
 				{/if}
+				<div
+					class={[
+						'min-w-0 rounded-2xl border p-3 shadow-sm sm:p-4',
+						mine ? 'rounded-br-sm border-primary/30 bg-primary/10' : 'rounded-bl-sm bg-card'
+					]}
+				>
+					<p class="mb-1 text-xs font-bold text-muted-foreground">
+						{mine ? 'Kamu' : 'Tim Forbis'} · {formatWib(message.created_at)}
+					</p>
+					<p class="break-words whitespace-pre-wrap">{message.body}</p>
+					{#if message.file_id}
+						<a
+							href={`/berkas/${message.file_id}`}
+							target="_blank"
+							class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline"
+						>
+							<Paperclip class="size-4" aria-hidden="true" /> Lihat lampiran
+						</a>
+					{/if}
+				</div>
 			</li>
 		{/each}
 	</ol>
@@ -74,7 +87,7 @@
 				method="POST"
 				enctype="multipart/form-data"
 				{@attach enhance(busy)}
-				class="mt-3 flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+				class="mt-3 flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6"
 			>
 				<Field
 					name="body"

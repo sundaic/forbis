@@ -8,7 +8,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import ActionForm from '#lib/components/admin/ActionForm.svelte';
-	import FilterBar from '#lib/components/admin/FilterBar.svelte';
+	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import RowList from '#lib/components/admin/RowList.svelte';
 	import { ROLE_LABELS, toOptions } from '#lib/components/admin/labels.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -68,23 +68,17 @@
 	</ActionForm>
 </div>
 
-<FilterBar
-	search="Cari nama atau email"
-	selects={[
-		{ name: 'role', label: 'Peran', options: toOptions(ROLE_LABELS) },
-		{
-			name: 'disabled',
-			label: 'Akses',
-			options: [
-				{ value: 'false', label: 'Aktif' },
-				{ value: 'true', label: 'Dinonaktifkan' }
-			]
-		}
+<Filters
+	fields={[
+		{ name: 'q', label: 'Cari nama atau email', type: 'search' },
+		{ name: 'role', label: 'Peran', options: ROLE_LABELS },
+		{ name: 'disabled', label: 'Akses', options: { false: 'Aktif', true: 'Dinonaktifkan' } }
 	]}
 />
 
 {#if data.users.length}
 	<RowList
+		icon={Users}
 		rows={data.users.map((user) => ({
 			key: user.id,
 			href: resolve('/admin/pengguna/[id]', { id: String(user.id) }),
@@ -101,7 +95,7 @@
 	<Empty
 		title="Tidak ada pengguna"
 		description="Coba ubah filter atau kata kuncinya."
-		icon={Users}
+		mascot="santri-think"
 	/>
 {/if}
 <Pagination meta={data.meta} />

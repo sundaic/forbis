@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { AdminForm } from '#lib/components/admin/types.js';
 	import type { PageProps } from './$types';
-	import { Tags } from '@lucide/svelte';
 	import Empty from '#lib/components/Empty.svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
@@ -40,9 +39,11 @@
 </div>
 
 {#if data.categories.length}
-	<ul class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+	<ul class="grid grid-cols-1 gap-2 lg:grid-cols-2">
 		{#each data.categories as category (category.id)}
-			<li class="flex min-w-0 flex-col gap-2 rounded-2xl border bg-card p-4">
+			<li
+				class="flex min-w-0 flex-col gap-2 rounded-2xl border border-l-4 border-l-primary/60 bg-card p-3 shadow-sm"
+			>
 				<p class="font-semibold break-words">{category.name}</p>
 				<ActionForm
 					id="rename-{category.id}"
@@ -80,5 +81,9 @@
 		{/each}
 	</ul>
 {:else}
-	<Empty title="Belum ada kategori" description="Tambahkan yang pertama di atas." icon={Tags} />
+	<Empty
+		title="Belum ada kategori"
+		description="Tambahkan yang pertama di atas."
+		mascot="santriwati-wave"
+	/>
 {/if}

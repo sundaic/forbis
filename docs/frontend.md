@@ -68,8 +68,32 @@ Warna, tipografi, layar kunci, dan gerbang kualitas ada di `ui-ux.md`.
 - Tombol submit nonaktif saat proses, mencegah kirim ganda.
 - Warna brand diatur lewat token tema; tanpa mode gelap di MVP.
 
-## Adegan 3D
-Hanya di beranda (`hero-scene.ts`, Three.js): material PBR dengan pantulan ruang studio yang dibangkitkan di perangkat, medali bintang berukir, kartu foto berbevel, dan bayangan kontak. Dimuat belakangan setelah halaman bisa dipakai; tidak jalan bila `prefers-reduced-motion`, hemat data, atau tanpa WebGL (kolase foto yang sama tetap tampil); berhenti saat tidak terlihat. Jangan menambah 3D di halaman transaksi.
+## Beranda
+Panel hijau berisi salam, judul, dua tombol ("Mulai belanja", "Buka toko"), dan pasar 3D (`components/PasarSantri.svelte`); di bawahnya tiga janji, "Kategori", "Produk terbaru", dan "Toko alumni". Mengetuk lapak membuka `/katalog?category=<slug>`; mengetuk karakter memunculkan balon ucapan. Tautan "Kategori" adalah padanan lapak untuk papan ketik dan pembaca layar.
+
+## Maskot dan 3D
+Maskot (`lib/mascot/`) dibangun dari bentuk dasar di kode, tanpa berkas model. Pemeran ada di `karakter-3d.md`.
+
+| Komponen | Isi |
+|---|---|
+| `PasarSantri` | pasar 3D (`market.ts`), hanya beranda; cadangannya tiga gambar diam |
+| `MascotStage` | satu karakter bergerak (`pose`, opsional `who`/`action`; `wide` = gambar diam di bawah 640 px) |
+| `Mascot` | gambar diam `static/mascot/<pose>.webp`, tanpa WebGL |
+| `MotionToggle` | tombol jeda, muncul di setiap adegan yang bergerak |
+
+- Daftar pose di `poses.ts` (nama = `<who>-<action>`); gambar dibuat ulang lewat `/dev/maskot` (hanya development).
+- `PageHeader` dengan prop `mascot` menjadi banner berkarakter bergerak (`wide`); `Empty` dengan prop `mascot` memakai gambar diam.
+- Selain header, karakter bergerak ada di status pesanan (`StatusPanel`) dan wizard `/toko/daftar`. Halaman bayar tanpa maskot; admin hanya gambar diam.
+- 3D dimuat belakangan. Hemat data atau tanpa WebGL: gambar diam. `prefers-reduced-motion`: mulai dalam keadaan jeda. Adegan berhenti saat tidak terlihat.
+
+## Kelas tampilan bersama (`routes/layout.css`)
+| Kelas | Pakai |
+|---|---|
+| `lift` | kartu yang bisa diketuk: terangkat, miring mengikuti mouse (`lib/tilt.ts`, dipasang sekali di `+layout.svelte`), berkilau |
+| (otomatis) | `<a>`/`<button>` `rounded-full` dengan `bg-primary` atau `bg-gold` jadi tombol 3D yang turun saat ditekan |
+| `flat` | mengecualikan elemen dari tombol 3D, mis. tab aktif |
+| `panel-brand` + `pattern-stars` | panel hijau bermotif bintang |
+| `rise`, `pop-in`, `reveal` | animasi masuk; `title-accent` garis emas di bawah judul |
 
 ## Aksesibilitas, SEO, performa
 - WCAG 2.2 AA: label form, fokus terlihat, navigasi keyboard, kontras, target sentuh, status tidak hanya lewat warna.
@@ -78,7 +102,7 @@ Hanya di beranda (`hero-scene.ts`, Three.js): material PBR dengan pantulan ruang
 - Target di 4G ponsel: LCP < 2,5 detik, INP < 200 ms, CLS < 0,1. Gambar WebP berukuran pas, punya `width`/`height`, lazy di bawah lipatan.
 
 ## Test
-- Vitest: format rupiah, kontras tema, keranjang, klien API, helper tiap area.
+- Vitest: format rupiah, kontras tema, keranjang, klien API, helper tiap area, maskot (`animate`, `bake`, pose dan berkas gambarnya), kemiringan kartu.
 - Playwright: daftar → verifikasi usaha → order → bayar (BuatQris palsu) → selesai, di viewport ponsel, tablet, dan desktop; plus cek aksesibilitas axe dan tidak ada scroll horizontal di 320 px.
 - CI: `svelte-check`, ESLint, Prettier, build.
 

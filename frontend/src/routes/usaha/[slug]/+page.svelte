@@ -1,14 +1,8 @@
 <script lang="ts">
-	import {
-		Clock,
-		MapPin,
-		MessageCircle,
-		PackageSearch,
-		Truck,
-		TriangleAlert
-	} from '@lucide/svelte';
+	import { Clock, MapPin, MessageCircle, Truck } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import Empty from '#lib/components/Empty.svelte';
+	import Mascot from '#lib/mascot/Mascot.svelte';
 	import Labels from '#lib/components/storefront/Labels.svelte';
 	import ProductList from '#lib/components/storefront/ProductList.svelte';
 	import StoreLogo from '#lib/components/storefront/StoreLogo.svelte';
@@ -41,8 +35,15 @@
 	{#if store.logo_url}<meta property="og:image" content={store.logo_url} />{/if}
 </svelte:head>
 
-<header class="overflow-hidden rounded-2xl border bg-card">
-	<div class="pattern-stars h-16 bg-primary sm:h-32"></div>
+<header
+	class="overflow-hidden rounded-2xl border bg-card shadow-lg shadow-primary/5 sm:rounded-3xl"
+>
+	<div class="panel-brand pattern-stars relative h-20 overflow-hidden sm:h-48">
+		<Mascot
+			pose="santriwati-wave"
+			class="pop-in absolute right-2 -bottom-1 size-24 sm:right-8 sm:-bottom-3 sm:size-52"
+		/>
+	</div>
 	<div class="p-3 sm:p-6">
 		<div class="relative -mt-10 flex items-end justify-between gap-3 sm:-mt-20">
 			<StoreLogo src={store.logo_url} class="size-14 border-4 border-card sm:size-24" />
@@ -61,18 +62,14 @@
 		{#if store.category}<p class="text-sm text-muted-foreground">{store.category.name}</p>{/if}
 		<div class="mt-1.5 sm:mt-3"><Labels labels={store.labels} /></div>
 		{#if store.description}
-			<p
-				class="mt-2 line-clamp-2 max-w-2xl text-sm whitespace-pre-line sm:mt-3 sm:line-clamp-none sm:text-base"
-			>
+			<p class="mt-2 max-w-2xl text-sm whitespace-pre-line sm:mt-3 sm:text-base">
 				{store.description}
 			</p>
 		{/if}
 		{#if facts.length}
-			<dl
-				class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:mt-4 sm:gap-x-6 sm:gap-y-2 sm:text-sm"
-			>
+			<dl class="mt-2 flex flex-wrap gap-1.5 text-xs sm:mt-4 sm:gap-2 sm:text-sm">
 				{#each facts as fact (fact.term)}
-					<div class="flex items-start gap-2">
+					<div class="flex items-start gap-2 rounded-full bg-secondary/70 px-3 py-1.5">
 						<dt>
 							<fact.icon class="mt-0.5 size-4 text-primary" aria-hidden="true" />
 							<span class="sr-only">{fact.term}</span>
@@ -102,14 +99,14 @@
 </header>
 
 <section aria-labelledby="produk-toko" class="mt-4 sm:mt-8">
-	<h2 id="produk-toko" class="mb-3 text-lg font-bold">Produk dan jasa</h2>
+	<h2 id="produk-toko" class="title-accent mb-3 text-lg font-bold">Produk dan jasa</h2>
 	{#if data.products === null}
-		<Empty icon={TriangleAlert} title="Produk belum bisa dimuat" description="Coba lagi sebentar.">
+		<Empty mascot="santri-think" title="Produk belum bisa dimuat" description="Coba lagi sebentar.">
 			<Button href={page.url.href} data-sveltekit-reload class="min-h-11">Coba lagi</Button>
 		</Empty>
 	{:else if data.products.length === 0}
 		<Empty
-			icon={PackageSearch}
+			mascot="santriwati-think"
 			title="Belum ada produk"
 			description="Toko ini belum menayangkan produk."
 		>

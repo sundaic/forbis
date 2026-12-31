@@ -52,7 +52,9 @@
 			<li
 				class={[
 					'max-w-[90%] rounded-2xl border p-4',
-					message.author_role === 'admin' ? 'self-end bg-primary/10' : 'self-start bg-card'
+					message.author_role === 'admin'
+						? 'self-end rounded-br-sm bg-primary/10'
+						: 'self-start rounded-bl-sm bg-card shadow-sm'
 				]}
 			>
 				<p class="text-xs font-semibold text-muted-foreground">
@@ -88,7 +90,7 @@
 					if (result.result.type === 'success') input.formElement.reset();
 				};
 			})}
-			class="flex flex-col gap-3 rounded-2xl border bg-card p-4"
+			class="flex flex-col gap-3 rounded-2xl border border-t-4 border-t-primary bg-card p-3 shadow-sm sm:p-5"
 		>
 			<input type="hidden" name="form_id" value="reply" />
 			<FormMessage message={reply && 'message' in reply ? reply.message : undefined} />

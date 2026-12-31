@@ -55,10 +55,14 @@
 </PageHeader>
 
 <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-	<section class="space-y-4 rounded-2xl border bg-card p-4 text-center sm:p-6">
-		<div>
+	<section
+		class="space-y-4 rounded-2xl border bg-card p-4 text-center shadow-sm sm:rounded-3xl sm:p-6"
+	>
+		<div class="rounded-2xl bg-primary/10 p-3">
 			<p class="text-sm text-muted-foreground">Total bayar</p>
-			<p class="text-4xl font-bold text-primary tabular-nums">{formatRupiah(total)}</p>
+			<p class="text-3xl font-extrabold text-primary tabular-nums sm:text-4xl">
+				{formatRupiah(total)}
+			</p>
 		</div>
 
 		<div class="text-left">

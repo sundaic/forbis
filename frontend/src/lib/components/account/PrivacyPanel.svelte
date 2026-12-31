@@ -12,7 +12,10 @@
 	const mine = $derived(form?.which === 'delete' ? form : null);
 </script>
 
-<section aria-labelledby="data-saya" class="rounded-2xl border bg-card p-4 sm:p-6">
+<section
+	aria-labelledby="data-saya"
+	class="rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6"
+>
 	<h2 id="data-saya" class="mb-1 text-lg font-bold">Data saya</h2>
 	<p class="mb-4 text-sm text-muted-foreground">
 		Unduh salinan profil, persetujuan, pesanan, toko, dan tiketmu (berkas JSON).

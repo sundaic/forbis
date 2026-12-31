@@ -21,7 +21,7 @@
 <PageHeader title="Pencairan" description="Transfer saldo penjual ke rekeningnya." noindex />
 <Notices {form} />
 
-<section aria-labelledby="ready" class="mb-8">
+<section aria-labelledby="ready" class="mb-6">
 	<h2 id="ready" class="mb-3 text-lg font-bold">Siap dicairkan ({data.eligible.meta.total})</h2>
 	<EligibleList items={data.eligible.data} />
 	{#if data.eligible.meta.total > data.eligible.data.length}

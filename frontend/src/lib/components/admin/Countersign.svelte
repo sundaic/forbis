@@ -14,7 +14,7 @@
 	const otp = $derived(form?.id === 'otp' ? form : null);
 </script>
 
-<div class="flex flex-col gap-2 rounded-xl border bg-card p-4">
+<div class="flex flex-col gap-2 rounded-2xl border bg-card p-4 shadow-sm">
 	<p class="text-sm text-muted-foreground">
 		Mitra sudah menandatangani. Minta kode OTP, lalu tanda tangani di bawah ini.
 	</p>

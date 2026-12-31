@@ -1,6 +1,5 @@
 <!-- K8: a link to something no longer on sale says so and leads back to the catalog. -->
 <script lang="ts">
-	import { PackageX } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import Empty from '#lib/components/Empty.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -17,7 +16,7 @@
 
 <h1 class="sr-only">{gone ? title : 'Terjadi gangguan'}</h1>
 <Empty
-	icon={PackageX}
+	mascot="santri-think"
 	title={gone ? title : 'Halaman belum bisa dimuat'}
 	description={gone
 		? 'Mungkin sudah tidak tayang atau tautannya salah.'

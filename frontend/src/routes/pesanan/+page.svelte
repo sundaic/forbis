@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { ChevronRight, Clock, Package, Store } from '@lucide/svelte';
+	import { ChevronRight, Clock } from '@lucide/svelte';
+	import { orderLook, TONE_STRIP, TONE_TILE } from '#lib/components/buyer/status.js';
 	import Empty from '#lib/components/Empty.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
@@ -14,11 +15,19 @@
 	const tabs = $derived([undefined, ...data.statuses]);
 </script>
 
-<PageHeader title="Pesananku" noindex />
+<PageHeader
+	title="Pesananku"
+	description="Pantau pesananmu dari usaha alumni."
+	mascot="kurir-carry"
+	noindex
+/>
 
 <!-- Paths belong to the route contract in docs/frontend.md. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<nav aria-label="Saring status" class="relative -mx-3 mb-4 overflow-x-auto px-3 sm:-mx-4 sm:px-4">
+<nav
+	aria-label="Saring status"
+	class="relative -mx-3 mb-4 [scrollbar-width:none] overflow-x-auto px-3 sm:-mx-4 sm:px-4"
+>
 	<ul class="flex w-max gap-2 py-1">
 		{#each tabs as status (status)}
 			<li>
@@ -40,7 +49,7 @@
 		description={data.status
 			? 'Coba lihat status lain.'
 			: 'Yuk, dukung usaha alumni pesantren dengan pesanan pertamamu.'}
-		icon={Package}
+		mascot={data.status ? 'santri-think' : 'santriwati-wave'}
 	>
 		{#if data.status}
 			<Button variant="outline" class="h-11 px-4" href="/pesanan">Lihat semua pesanan</Button>
@@ -51,30 +60,46 @@
 {:else}
 	<ul class="grid grid-cols-1 gap-3 lg:grid-cols-2">
 		{#each data.orders as order (order.id)}
-			<li>
+			{const tone = $derived(statusLabel('order', order.status).tone)}
+			{const Icon = $derived(orderLook(order.status).icon)}
+			<li class="reveal">
 				<a
 					href="/pesanan/{order.id}"
-					class="flex h-full flex-col gap-3 rounded-2xl border bg-card p-4 transition-shadow hover:shadow-md sm:p-5"
+					class="lift relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border bg-card p-3 pl-4 shadow-sm sm:gap-3 sm:p-5 sm:pl-6"
 				>
-					<div class="flex items-start justify-between gap-2">
-						<p class="flex min-w-0 items-center gap-2 font-bold">
-							<Store class="size-4 shrink-0 text-primary" aria-hidden="true" />
-							<span class="truncate">{order.business_name ?? 'Usaha'}</span>
-						</p>
-						<StatusBadge kind="order" value={order.status} />
+					<span class={['absolute inset-y-0 left-0 w-1.5', TONE_STRIP[tone]]} aria-hidden="true"
+					></span>
+					<div class="flex items-start gap-3">
+						<span
+							class={[
+								'flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12',
+								TONE_TILE[tone]
+							]}
+							aria-hidden="true"
+						>
+							<Icon class="size-5 sm:size-6" />
+						</span>
+						<div class="min-w-0 flex-1">
+							<p class="truncate font-bold">{order.business_name ?? 'Usaha'}</p>
+							<p class="text-xs text-muted-foreground sm:text-sm">
+								Pesanan #{order.id} · {DELIVERY_LABELS[order.delivery_method] ?? 'Lainnya'}<br />
+								{formatWib(order.created_at)}
+							</p>
+						</div>
 					</div>
-					<p class="text-sm text-muted-foreground">
-						Pesanan #{order.id} · {DELIVERY_LABELS[order.delivery_method] ?? 'Lainnya'}<br />
-						{formatWib(order.created_at)}
-					</p>
+					<div><StatusBadge kind="order" value={order.status} /></div>
 					{#if order.deadline_at && ['ditawarkan', 'menunggu_bayar'].includes(order.status)}
-						<p class="flex items-center gap-1.5 text-sm font-medium text-warning-foreground">
-							<Clock class="size-4 shrink-0" aria-hidden="true" />
+						<p
+							class="flex items-start gap-1.5 rounded-lg bg-warning px-2.5 py-1.5 text-xs font-semibold text-warning-foreground sm:text-sm"
+						>
+							<Clock class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
 							Sebelum {formatWib(order.deadline_at)}
 						</p>
 					{/if}
-					<div class="mt-auto flex items-center justify-between border-t pt-3">
-						<p class="text-lg font-bold text-primary tabular-nums">{formatRupiah(order.total)}</p>
+					<div class="mt-auto flex items-center justify-between border-t pt-2 sm:pt-3">
+						<p class="text-lg font-extrabold text-primary tabular-nums">
+							{formatRupiah(order.total)}
+						</p>
 						<span class="flex items-center text-sm font-semibold text-primary">
 							Detail <ChevronRight class="size-4" aria-hidden="true" />
 						</span>

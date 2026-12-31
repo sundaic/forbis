@@ -6,7 +6,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy, type FormState } from '#lib/forms.js';
 	import type { Review } from '#lib/server/admin-money.js';
-	import Facts from './Facts.svelte';
+	import Facts from '#lib/components/admin/Facts.svelte';
 
 	let { form }: { form?: (FormState & { review?: Review; success?: string }) | null } = $props();
 
@@ -36,14 +36,14 @@
 			{@attach reveal}
 			tabindex="-1"
 			aria-labelledby="review-title"
-			class="rounded-2xl border-2 border-gold bg-warning/40 p-4 sm:p-6"
+			class="rounded-2xl border-2 border-gold bg-warning/40 p-4 shadow-md sm:p-6"
 		>
 			<h2 id="review-title" class="flex items-center gap-2 text-lg font-bold">
 				<ShieldAlert class="size-5 shrink-0" aria-hidden="true" />
 				{review.title}?
 			</h2>
 			<p class="mt-1 text-sm">Periksa lagi. Langkah ini tidak bisa dibatalkan.</p>
-			<div class="my-4"><Facts rows={review.rows} /></div>
+			<div class="my-4"><Facts items={review.rows} /></div>
 			<form method="post" action="?/{review.action}" {@attach enhance(busy)}>
 				{#each Object.entries(review.hidden) as [name, value] (name)}
 					<input type="hidden" {name} {value} />

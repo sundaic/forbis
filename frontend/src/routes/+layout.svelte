@@ -1,14 +1,35 @@
 <script lang="ts">
 	import './layout.css';
+	import { onNavigate } from '$app/navigation';
 	import favicon from '#lib/assets/favicon.svg';
 	import BottomNav from '#lib/components/BottomNav.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import { tiltCards } from '#lib/tilt.js';
+	import { onMount } from 'svelte';
 	import NavigationProgress from '#lib/components/NavigationProgress.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Toaster from '#lib/components/Toaster.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	onMount(tiltCards);
+
+	// Cross-fades between pages where the browser can; elsewhere the page just changes.
+	onNavigate((navigation) => {
+		if (
+			!document.startViewTransition ||
+			navigation.from?.url.pathname === navigation.to?.url.pathname
+		)
+			return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 </script>
 
 <svelte:head>

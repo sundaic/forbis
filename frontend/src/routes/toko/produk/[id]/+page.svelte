@@ -18,7 +18,11 @@
 <Button variant="ghost" href="/toko/produk" class="mb-2">
 	<ArrowLeft class="size-4" aria-hidden="true" />Semua produk
 </Button>
-<PageHeader title={product ? product.name : 'Tambah produk'} noindex>
+<PageHeader
+	title={product ? product.name : 'Tambah produk'}
+	mascot={product ? undefined : 'santriwati-point'}
+	noindex
+>
 	{#snippet actions()}
 		{#if product?.status === 'aktif' && !product.taken_down_at}
 			<Button variant="outline" href={`/produk/${product.slug}`}>

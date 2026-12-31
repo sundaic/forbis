@@ -13,7 +13,16 @@
 <!-- The whole card is one link, so there is one tap target and one tab stop. -->
 <a
 	href={`/produk/${product.slug}`}
-	class="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 sm:rounded-2xl"
+	class="lift group flex h-full flex-col overflow-hidden rounded-2xl border bg-card sm:rounded-3xl"
+	onclick={(event) => {
+		// The clicked photo grows into the one on the product page. Not for new-tab clicks, and only
+		// one element may carry the name or the browser drops the transition.
+		if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		for (const named of document.querySelectorAll<HTMLElement>('img[style*="foto-produk"]'))
+			named.style.viewTransitionName = '';
+		const photo = event.currentTarget.querySelector('img');
+		if (photo) photo.style.viewTransitionName = 'foto-produk';
+	}}
 >
 	<div class="relative aspect-square overflow-hidden bg-muted">
 		{#if product.image_url}

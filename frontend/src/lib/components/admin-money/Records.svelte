@@ -32,14 +32,17 @@
 </script>
 
 {#if items.length === 0}
-	<Empty title={empty} description="Coba ubah filter, atau cek lagi nanti." />
+	<Empty title={empty} description="Coba ubah filter, atau cek lagi nanti." mascot="santri-think" />
 {:else}
-	<ul class="flex flex-col gap-3">
+	<!-- Two columns only for read-only lists; rows with forms need the full width. -->
+	<ul class={['grid grid-cols-1 gap-2', !actions && 'xl:grid-cols-2']}>
 		{#each items as item (item.id)}
 			{const view = $derived(row(item))}
-			<li class="rounded-2xl border bg-card p-4">
-				<div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-					<div class="flex min-w-0 flex-wrap items-center gap-2">
+			<li
+				class="min-w-0 rounded-2xl border border-l-4 border-l-primary/60 bg-card p-3 shadow-sm sm:px-4"
+			>
+				<div class="flex items-start justify-between gap-x-3">
+					<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
 						{#if view.href}
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- admin route -->
 							<a href={view.href} class="inline-flex min-h-11 items-center font-bold underline">
@@ -51,7 +54,14 @@
 						{#if view.status}<StatusBadge kind={view.status[0]} value={view.status[1]} />{/if}
 					</div>
 					{#if view.amount !== undefined}
-						<p class="text-lg font-bold tabular-nums">{formatRupiah(view.amount)}</p>
+						<p
+							class={[
+								'shrink-0 text-base font-extrabold whitespace-nowrap text-primary tabular-nums sm:text-lg',
+								view.href && 'leading-[2.75rem]'
+							]}
+						>
+							{formatRupiah(view.amount)}
+						</p>
 					{/if}
 				</div>
 				{#each (view.lines ?? []).filter(Boolean) as line, index (index)}

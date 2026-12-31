@@ -195,4 +195,187 @@
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 	}
+
+	/* A spinner frozen at random frames looks broken; turn it slowly instead. */
+	[aria-busy='true']::before {
+		animation-duration: 2s !important;
+	}
+}
+
+/* Shared look: brand panels, gentle entrances, and page-to-page transitions. */
+.panel-brand {
+	background: linear-gradient(135deg, #0b4f3b, var(--primary) 55%, #0b3f4a);
+	color: var(--primary-foreground);
+}
+
+/* A short gold bar under plain page titles. */
+.title-accent::after {
+	content: '';
+	display: block;
+	width: 2.5rem;
+	height: 0.25rem;
+	margin-top: 0.25rem;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.rise {
+		animation: rise 0.45s ease-out both;
+	}
+
+	.pop-in {
+		animation: pop-in 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+}
+
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+		translate: 0 1rem;
+	}
+}
+
+/* The header and bottom bar stay put while the page between them cross-fades and slides. */
+.site-header {
+	view-transition-name: header;
+}
+
+nav[aria-label='Utama'] {
+	view-transition-name: tabbar;
+}
+
+::view-transition-old(root) {
+	animation: page-out 0.14s ease-in both;
+}
+
+::view-transition-new(root) {
+	animation: page-in 0.24s ease-out both;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		translate: 0 0.6rem;
+	}
+}
+
+/* Depth: every bordered card sits a little above the page. A shadow utility still wins. */
+@layer components {
+	:where(.rounded-xl, .rounded-2xl, .rounded-3xl):where(.border):where(.bg-card) {
+		box-shadow:
+			0 2px 0 rgb(15 80 60 / 0.05),
+			0 0.75rem 1.5rem -1rem rgb(15 80 60 / 0.28);
+	}
+}
+
+@layer base {
+	.lift {
+		position: relative;
+	}
+}
+
+/* Cards that answer the pointer: they rise, lean towards the mouse, and catch the light. */
+@media (prefers-reduced-motion: no-preference) {
+	.lift {
+		transform: perspective(60rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+		transition:
+			transform 0.15s ease-out,
+			translate 0.2s ease-out,
+			scale 0.2s ease-out,
+			box-shadow 0.2s ease-out;
+	}
+
+	.lift:active {
+		scale: 0.98;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.lift:hover {
+		translate: 0 -0.3rem;
+		box-shadow: 0 1.25rem 2rem -0.9rem rgb(15 80 60 / 0.38);
+	}
+
+	.lift::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(
+			circle at var(--glare-x, 50%) var(--glare-y, 50%),
+			rgb(255 255 255 / 0.28),
+			transparent 55%
+		);
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+
+	.lift:hover::after {
+		opacity: 1;
+	}
+
+	/* Mascots in a hovered card or banner give a little hop. */
+	:is(.lift, .panel-brand):hover .mascot {
+		animation: hop 0.6s ease-out;
+	}
+}
+
+@keyframes hop {
+	35% {
+		translate: 0 -0.6rem;
+		rotate: -4deg;
+	}
+
+	70% {
+		rotate: 3deg;
+	}
+}
+
+/* Pill buttons are keys: they have a side you can see, and go down when pressed. */
+:is(a, button):is(.bg-primary, .bg-gold).rounded-full:not(.flat) {
+	--edge: #0a4a37;
+	box-shadow:
+		0 0.22rem 0 var(--edge),
+		0 0.55rem 0.9rem -0.4rem rgb(15 80 60 / 0.45);
+	margin-block-end: 0.22rem;
+	transition:
+		translate 0.12s ease-out,
+		box-shadow 0.12s ease-out,
+		filter 0.12s;
+}
+
+:is(a, button).bg-gold.rounded-full:not(.flat) {
+	--edge: #9a7a16;
+}
+
+:is(a, button):is(.bg-primary, .bg-gold).rounded-full:not(.flat, :disabled):hover {
+	translate: 0 -1px;
+	filter: brightness(1.07);
+}
+
+:is(a, button):is(.bg-primary, .bg-gold).rounded-full:not(.flat, :disabled):active {
+	translate: 0 0.2rem;
+	box-shadow: 0 0 0 var(--edge);
+}
+
+/* The key's shadow replaces the utility focus ring, so keyboard focus needs its own. */
+:is(a, button):is(.bg-primary, .bg-gold).rounded-full:focus-visible {
+	outline: 3px solid var(--ring);
+	outline-offset: 3px;
 }

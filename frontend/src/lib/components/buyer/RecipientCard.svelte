@@ -10,7 +10,7 @@
 	let { order, form }: { order: OrderDetail; form?: FormState } = $props();
 </script>
 
-<section class="rounded-2xl border bg-card p-4 sm:p-6">
+<section class="rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6">
 	<h2 class="mb-3 font-bold">Penerima</h2>
 	<dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
 		<div>

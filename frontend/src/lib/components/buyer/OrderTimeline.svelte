@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { Check, CircleAlert } from '@lucide/svelte';
+	import { Check } from '@lucide/svelte';
 	import type { EventOut } from '#lib/api/index.js';
 	import { formatWib } from '#lib/format.js';
 	import { statusLabel } from '#lib/labels.js';
+	import { orderLook } from './status.js';
 
 	let { status, events }: { status: string; events: EventOut[] } = $props();
 
@@ -41,11 +42,12 @@
 
 <ol>
 	{#each steps as step, index (step.value)}
-		<li class="relative flex gap-3 pb-5 last:pb-0" aria-current={step.current ? 'step' : undefined}>
+		{const Icon = $derived(orderLook(step.value).icon)}
+		<li class="relative flex gap-3 pb-3 last:pb-0" aria-current={step.current ? 'step' : undefined}>
 			{#if index < steps.length - 1}
 				<span
 					class={[
-						'absolute top-7 bottom-0 left-[0.8125rem] w-0.5',
+						'absolute top-9 bottom-0 left-[0.9375rem] w-0.5 rounded-full',
 						steps[index + 1].done ? 'bg-primary' : 'bg-border'
 					]}
 					aria-hidden="true"
@@ -53,23 +55,29 @@
 			{/if}
 			<span
 				class={[
-					'flex size-7 shrink-0 items-center justify-center rounded-full border-2',
+					'mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border-2',
 					step.problem
 						? 'border-destructive bg-destructive/10 text-destructive'
-						: step.done
-							? 'border-primary bg-primary text-primary-foreground'
-							: 'border-border bg-card',
-					step.current && 'ring-4 ring-ring/20'
+						: step.current
+							? 'border-gold bg-primary text-primary-foreground ring-4 ring-gold/25'
+							: step.done
+								? 'border-primary bg-primary/10 text-primary'
+								: 'border-border bg-card text-muted-foreground'
 				]}
 				aria-hidden="true"
 			>
-				{#if step.problem}
-					<CircleAlert class="size-4" />
-				{:else if step.done}
+				{#if step.done && !step.current}
 					<Check class="size-4" />
+				{:else}
+					<Icon class="size-4" />
 				{/if}
 			</span>
-			<div class="pt-0.5">
+			<div
+				class={[
+					'min-w-0 flex-1 rounded-xl px-2.5 py-1.5',
+					step.current && (step.problem ? 'bg-destructive/10' : 'bg-primary/10')
+				]}
+			>
 				<p class={['text-sm font-semibold', !step.done && 'text-muted-foreground']}>
 					{step.label}
 					<span class="sr-only">{step.done ? '(sudah)' : '(belum)'}</span>

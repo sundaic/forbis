@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
-	import { ArrowLeft } from '@lucide/svelte';
+	import { ArrowLeft, Store } from '@lucide/svelte';
 	import type { AdminIdentityOut } from '#lib/api/index.js';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
@@ -23,6 +23,7 @@
 	const category = $derived(data.categories.find((c) => c.id === business.category_id)?.name);
 	const when = (iso: string | null) => (iso ? formatWib(iso) : null);
 	const notes = $derived(Object.entries(business.review_notes ?? {}));
+	import Section from '#lib/components/admin/Section.svelte';
 </script>
 
 <PageHeader title={business.name ?? `Usaha #${business.id}`} noindex>
@@ -49,8 +50,7 @@
 
 <div class="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">
 	<div class="flex min-w-0 flex-col gap-4">
-		<section class="rounded-2xl border bg-card p-4 sm:p-6">
-			<h2 class="mb-3 text-lg font-bold">Profil usaha</h2>
+		<Section title="Profil usaha" icon={Store}>
 			{#if business.logo_url}
 				<img
 					src={business.logo_url}
@@ -78,12 +78,12 @@
 					['Deskripsi', business.description]
 				]}
 			/>
-		</section>
+		</Section>
 
 		<IdentityCard businessId={business.id} {identity} {form} />
 
-		<details class="rounded-2xl border bg-card p-4 sm:p-6">
-			<summary class="min-h-11 cursor-pointer content-center font-bold">
+		<details class="rounded-2xl border bg-card px-3 py-1 shadow-sm sm:px-5 sm:py-2">
+			<summary class="cursor-pointer py-2.5 font-bold">
 				Riwayat, verifikasi, dan tanda tangan
 			</summary>
 			<div class="mt-3 flex flex-col gap-4">
@@ -117,7 +117,10 @@
 		</details>
 	</div>
 
-	<aside aria-label="Tindakan">
+	<aside
+		aria-label="Tindakan"
+		class="min-w-0 xl:sticky xl:top-28 xl:max-h-[calc(100dvh-8rem)] xl:overflow-y-auto"
+	>
 		<h2 class="mb-3 text-lg font-bold">Tindakan</h2>
 		<BusinessActions
 			{business}

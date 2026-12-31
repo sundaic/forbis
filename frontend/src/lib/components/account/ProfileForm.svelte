@@ -14,7 +14,10 @@
 		mine?.values?.[name] ?? me[name] ?? '';
 </script>
 
-<section aria-labelledby="profil" class="rounded-2xl border bg-card p-4 sm:p-6">
+<section
+	aria-labelledby="profil"
+	class="rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6"
+>
 	<h2 id="profil" class="mb-1 text-lg font-bold">Data diri</h2>
 	<p class="mb-4 text-sm text-muted-foreground">Dipakai mengisi alamat saat kamu memesan.</p>
 	<form

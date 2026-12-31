@@ -1,11 +1,12 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { Download, FileSignature, KeyRound } from '@lucide/svelte';
+	import { Check, Clock, Download, FileText, KeyRound, PenLine } from '@lucide/svelte';
 	import { enhance } from '$app/forms';
 	import Empty from '#lib/components/Empty.svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import SectionTitle from '#lib/components/toko/SectionTitle.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
 	import { formatWib } from '#lib/format.js';
@@ -29,13 +30,13 @@
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- in-app paths -->
 
-<PageHeader title="Perjanjian kemitraan" noindex />
+<PageHeader title="Perjanjian kemitraan" mascot="ustadz-point" noindex />
 
 {#if !data.agreement}
 	<Empty
 		title="Perjanjian belum diterbitkan"
 		description="Kami akan mengabarimu lewat email begitu siap ditandatangani."
-		icon={FileSignature}
+		mascot="santriwati-think"
 	/>
 {:else}
 	{const agreement = $derived(data.agreement)}
@@ -55,9 +56,17 @@
 			</p>
 		{/if}
 
-		<section class="rounded-2xl border bg-card p-4 sm:p-6" aria-label="Isi perjanjian">
+		<section
+			class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6"
+			aria-label="Isi perjanjian"
+		>
 			<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-				<p class="text-sm text-muted-foreground">Versi {agreement.version}</p>
+				<div class="flex items-center gap-2">
+					<SectionTitle icon={FileText} title="Isi perjanjian" />
+					<span class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">
+						Versi {agreement.version}
+					</span>
+				</div>
 				<Button variant="outline" href="/toko/perjanjian/unduh" data-sveltekit-reload>
 					<Download class="size-4" aria-hidden="true" />Unduh PDF
 				</Button>
@@ -70,16 +79,37 @@
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- admin-written text, escaped by the API -->
 				{@html agreement.content_html}
 			</div>
-			{#if agreement.signatures.length}
-				<ul class="mt-3 text-sm text-muted-foreground">
-					{#each agreement.signatures as signature (signature.party)}
-						<li>
-							{signature.party === 'seller' ? 'Penjual' : 'Forbis'}: {signature.signed_name},
-							{formatWib(signature.signed_at)}
-						</li>
-					{/each}
-				</ul>
-			{/if}
+			<ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+				{#each [['seller', 'Penjual'], ['forbis', 'Forbis']] as [party, label] (party)}
+					{const signature = $derived(
+						agreement.signatures.find((s) => (s.party === 'seller') === (party === 'seller'))
+					)}
+					<li
+						class={[
+							'flex items-center gap-3 rounded-2xl border p-3 text-sm',
+							signature ? 'border-primary/40 bg-primary/5' : 'border-dashed'
+						]}
+					>
+						<span
+							class={[
+								'flex size-9 shrink-0 items-center justify-center rounded-full',
+								signature ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+							]}
+							aria-hidden="true"
+						>
+							{#if signature}<Check class="size-4" />{:else}<Clock class="size-4" />{/if}
+						</span>
+						<span class="min-w-0">
+							<span class="block font-bold">{label}</span>
+							<span class="block text-muted-foreground">
+								{signature
+									? `${signature.signed_name}, ${formatWib(signature.signed_at)}`
+									: 'Belum tanda tangan'}
+							</span>
+						</span>
+					</li>
+				{/each}
+			</ul>
 		</section>
 
 		{#if canSign}
@@ -87,9 +117,9 @@
 				method="POST"
 				action="?/sign"
 				{@attach enhance(busy)}
-				class="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+				class="flex flex-col gap-4 rounded-2xl border-2 border-primary/30 bg-card p-4 shadow-md shadow-primary/10 sm:rounded-3xl sm:p-6"
 			>
-				<h2 class="text-lg font-bold">Tanda tangan</h2>
+				<SectionTitle icon={PenLine} title="Tanda tangan" />
 				<fieldset class="flex flex-col gap-2">
 					<legend class="mb-2 text-sm font-semibold">Centang semua pernyataan</legend>
 					{#each CHECKLIST as [value, label] (value)}

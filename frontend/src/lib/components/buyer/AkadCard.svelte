@@ -4,6 +4,7 @@
 	import type { OrderDetail, PaymentOut } from '#lib/api/index.js';
 	import { formatRupiah } from '#lib/format.js';
 	import { DELIVERY_LABELS } from '#lib/labels.js';
+	import Mascot from '#lib/mascot/Mascot.svelte';
 	import OrderItems from './OrderItems.svelte';
 
 	let { order, payment }: { order: OrderDetail; payment: PaymentOut | null } = $props();
@@ -16,14 +17,22 @@
 	const qrisFee = $derived(payment?.fee_by === 'buyer' ? (payment.admin_fee ?? 0) : 0);
 </script>
 
-<section class="rounded-2xl border-2 border-gold/60 bg-card p-4 sm:p-6" aria-labelledby="akad">
-	<h2 id="akad" class="mb-1 flex items-center gap-2 text-lg font-bold">
-		<ScrollText class="size-5 text-primary" aria-hidden="true" /> Ringkasan akad
-	</h2>
-	<p class="mb-4 text-sm text-muted-foreground">
-		{akad} antara kamu dan {order.business_name ?? 'penjual'}. Serah terima:
-		{DELIVERY_LABELS[order.delivery_method] ?? 'sesuai kesepakatan'}.
-	</p>
+<section
+	class="rounded-2xl border-2 border-gold/60 bg-card p-4 sm:rounded-3xl sm:p-6"
+	aria-labelledby="akad"
+>
+	<div class="mb-3 flex items-start gap-2">
+		<div class="min-w-0 flex-1">
+			<h2 id="akad" class="mb-1 flex items-center gap-2 text-lg font-bold">
+				<ScrollText class="size-5 text-primary" aria-hidden="true" /> Ringkasan akad
+			</h2>
+			<p class="text-sm text-muted-foreground">
+				{akad} antara kamu dan {order.business_name ?? 'penjual'}. Serah terima:
+				{DELIVERY_LABELS[order.delivery_method] ?? 'sesuai kesepakatan'}.
+			</p>
+		</div>
+		<Mascot pose="ustadz-point" class="size-16 sm:size-20" />
+	</div>
 	<OrderItems
 		items={order.items}
 		subtotal={order.subtotal}

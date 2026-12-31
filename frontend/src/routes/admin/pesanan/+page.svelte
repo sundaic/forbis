@@ -21,7 +21,7 @@
 <PageHeader title="Pesanan" description="Semua pesanan di Forbis." noindex />
 <Filters
 	fields={[
-		{ name: 'q', label: 'Cari', type: 'search' },
+		{ name: 'q', label: 'Cari pesanan', type: 'search' },
 		{ name: 'status', label: 'Status', options },
 		{ name: 'business', label: 'ID usaha', type: 'number' },
 		{ name: 'buyer', label: 'ID pembeli', type: 'number' },

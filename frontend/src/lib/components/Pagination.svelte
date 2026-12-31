@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.js';
 
@@ -22,16 +23,22 @@
 			variant="outline"
 			href={meta.page > 1 ? href(meta.page - 1) : undefined}
 			disabled={meta.page <= 1}
+			class="rounded-full bg-card px-4"
 		>
+			<ChevronLeft aria-hidden="true" />
 			Sebelumnya
 		</Button>
-		<span class="tabular-nums">Halaman {meta.page} dari {pages}</span>
+		<span class="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary tabular-nums">
+			Halaman {meta.page} dari {pages}
+		</span>
 		<Button
 			variant="outline"
 			href={meta.page < pages ? href(meta.page + 1) : undefined}
 			disabled={meta.page >= pages}
+			class="rounded-full bg-card px-4"
 		>
 			Berikutnya
+			<ChevronRight aria-hidden="true" />
 		</Button>
 	</nav>
 {/if}

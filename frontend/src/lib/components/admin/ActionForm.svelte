@@ -39,10 +39,16 @@
 	const state = $derived<AdminForm>(form?.id === id ? form : {});
 </script>
 
-<details class="group rounded-xl border bg-card" open={open || Boolean(state.message)}>
+<details
+	class={[
+		'group rounded-2xl border bg-card shadow-sm open:shadow-md',
+		danger && 'border-destructive/30'
+	]}
+	open={open || Boolean(state.message)}
+>
 	<summary
 		class={[
-			'flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden',
+			'flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-2xl px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden',
 			danger && 'text-destructive'
 		]}
 	>

@@ -13,12 +13,16 @@
 	const account = $derived(refund.destination);
 </script>
 
-<section class="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
-	<div class="flex flex-wrap items-center justify-between gap-2">
-		<p class="text-3xl font-bold text-primary tabular-nums">{formatRupiah(refund.amount)}</p>
-		<StatusBadge kind="refund" value={refund.status} />
+<section class="space-y-4 rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6">
+	<div class="rounded-2xl bg-primary/10 p-3 sm:p-4">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<p class="text-2xl font-extrabold text-primary tabular-nums sm:text-3xl">
+				{formatRupiah(refund.amount)}
+			</p>
+			<StatusBadge kind="refund" value={refund.status} />
+		</div>
+		<p class="text-xs text-muted-foreground">Diperbarui {formatWib(refund.updated_at)}</p>
 	</div>
-	<p class="text-xs text-muted-foreground">Diperbarui {formatWib(refund.updated_at)}</p>
 
 	{#if refund.status === 'menunggu_data'}
 		<form method="POST" {@attach enhance(busy)} class="space-y-4">

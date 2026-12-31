@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { LogOut, Monitor, MonitorSmartphone, Smartphone } from '@lucide/svelte';
+	import { LogOut, Monitor, Smartphone } from '@lucide/svelte';
 	import AccountShell from '#lib/components/account/AccountShell.svelte';
 	import { deviceLabel } from '#lib/components/account/device.js';
 	import Empty from '#lib/components/Empty.svelte';
@@ -16,7 +16,12 @@
 </script>
 
 <AccountShell>
-	<PageHeader title="Perangkat" description="Tempat akunmu sedang masuk." noindex />
+	<PageHeader
+		title="Perangkat"
+		description="Tempat akunmu sedang masuk."
+		mascot="santri-point"
+		noindex
+	/>
 	<div class="flex flex-col gap-3">
 		<FormMessage message={form?.success ?? form?.message} success={Boolean(form?.success)} />
 		{#if data.devices.length}
@@ -24,7 +29,12 @@
 				{#each data.devices as device (device.id)}
 					{const name = $derived(device.device_name ?? deviceLabel(device.user_agent))}
 					{const Icon = $derived(/Android|iOS/.test(name) ? Smartphone : Monitor)}
-					<li class="flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4">
+					<li
+						class={[
+							'rise flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-3 shadow-sm sm:gap-4 sm:p-4',
+							device.current && 'border-primary/50 bg-linear-to-r from-primary/10 to-card'
+						]}
+					>
 						<span class="rounded-xl bg-primary/10 p-3 text-primary" aria-hidden="true">
 							<Icon class="size-6" />
 						</span>
@@ -63,7 +73,7 @@
 				{/each}
 			</ul>
 		{:else}
-			<Empty title="Tidak ada perangkat" icon={MonitorSmartphone} description="Halaman ini kosong.">
+			<Empty title="Tidak ada perangkat" mascot="santri-think" description="Halaman ini kosong.">
 				<Button href="/akun/perangkat" variant="outline">Ke halaman pertama</Button>
 			</Empty>
 		{/if}

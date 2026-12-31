@@ -15,6 +15,7 @@
 	import ProfileForm from '#lib/components/account/ProfileForm.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import Mascot from '#lib/mascot/Mascot.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
 	import type { PageProps } from './$types';
@@ -46,16 +47,16 @@
 	<PageHeader title="Akun saya" noindex />
 	<div class="flex flex-col gap-2 sm:gap-4">
 		<div
-			class="pattern-stars flex flex-wrap items-center gap-2 rounded-2xl bg-primary p-3 text-primary-foreground sm:gap-4 sm:p-6"
+			class="panel-brand pattern-stars rise flex flex-wrap items-center gap-3 rounded-2xl p-3 sm:gap-5 sm:rounded-3xl sm:p-7"
 		>
 			<span
-				class="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-lg font-bold text-foreground sm:size-16 sm:text-2xl"
+				class="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold text-lg font-extrabold text-foreground ring-4 ring-white/20 sm:size-20 sm:text-3xl"
 				aria-hidden="true"
 			>
 				{me.name.charAt(0).toUpperCase()}
 			</span>
 			<div class="min-w-0 flex-1">
-				<p class="truncate font-bold sm:text-xl">{me.name}</p>
+				<p class="truncate font-extrabold sm:text-2xl">{me.name}</p>
 				<p class="truncate text-xs sm:text-sm">{me.email}</p>
 				<p
 					class="mt-1 hidden rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold sm:inline-block"
@@ -63,6 +64,7 @@
 					{role}
 				</p>
 			</div>
+			<Mascot pose="santri-wave" class="pop-in hidden size-32 2xl:block" />
 			<form method="POST" action="/keluar">
 				<Button type="submit" variant="secondary" class="min-h-11">
 					<LogOut aria-hidden="true" /> Keluar
@@ -75,9 +77,11 @@
 				<li>
 					<a
 						href={link.href}
-						class="flex h-full min-h-14 flex-col items-center justify-center gap-1 rounded-xl border bg-card p-1 text-center text-[0.65rem] leading-tight font-semibold hover:border-primary sm:min-h-20 sm:gap-2 sm:rounded-2xl sm:p-3 sm:text-sm"
+						class="lift flex h-full min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border bg-card p-1 text-center text-[0.65rem] leading-tight font-semibold shadow-sm hover:border-primary sm:min-h-24 sm:gap-2 sm:p-3 sm:text-sm"
 					>
-						<link.icon class="size-4 text-primary sm:size-6" />
+						<span class="rounded-full bg-primary/10 p-1.5 text-primary sm:p-3" aria-hidden="true">
+							<link.icon class="size-4 sm:size-6" />
+						</span>
 						{link.label}
 					</a>
 				</li>

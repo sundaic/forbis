@@ -18,6 +18,7 @@ Perintah: `make setup`, `make seed`, `make dev`, `make jobs`, `make check`. Admi
 | `docs/syariah.md` | akad, larangan, adab | fitur transaksi dan konten |
 | `docs/keamanan.md` | OWASP, OTP, klasifikasi data | setiap perubahan |
 | `docs/ui-ux.md` | arah desain, token, layar, gerbang kualitas | kerja frontend |
+|`docs/karakter-3d.md`|pemeran maskot, pasar 3D, anggaran performa, adab|kerja 3D dan animasi|
 | `docs/fitur.md` | semua fitur dan fasenya | menentukan cakupan |
 | `docs/kasus.md` | kasus khusus dan penanganannya | sebelum coding dan menulis test |
 | `docs/arsitektur.md` | stack, batas kepercayaan | menambah komponen |

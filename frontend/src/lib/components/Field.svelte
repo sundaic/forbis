@@ -38,7 +38,7 @@
 	}: Props = $props();
 
 	const control =
-		'w-full rounded-lg border border-input bg-card px-3 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive disabled:opacity-60';
+		'w-full rounded-xl border border-input bg-card px-3 py-2 text-base transition outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive disabled:opacity-60';
 	const describedBy = $derived(
 		[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
 	);

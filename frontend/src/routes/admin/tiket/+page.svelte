@@ -5,10 +5,10 @@
 	import Empty from '#lib/components/Empty.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import FilterBar from '#lib/components/admin/FilterBar.svelte';
+	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import RowList from '#lib/components/admin/RowList.svelte';
 	import TicketBadge from '#lib/components/admin/TicketBadge.svelte';
-	import { TICKET_KIND_LABELS, toOptions } from '#lib/components/admin/labels.js';
+	import { TICKET_KIND_LABELS } from '#lib/components/admin/labels.js';
 	import { formatWib } from '#lib/format.js';
 
 	let { data }: PageProps = $props();
@@ -19,32 +19,30 @@
 	description="Pengaduan, keberatan, dan permintaan data pribadi."
 	noindex
 />
-<FilterBar
-	selects={[
+<Filters
+	fields={[
 		{
 			name: 'status',
 			label: 'Status',
-			options: [
-				{ value: 'baru', label: 'Baru' },
-				{ value: 'diproses', label: 'Diproses' },
-				{ value: 'menunggu_pengguna', label: 'Menunggu pengguna' },
-				{ value: 'selesai', label: 'Selesai' }
-			]
+			options: {
+				baru: 'Baru',
+				diproses: 'Diproses',
+				menunggu_pengguna: 'Menunggu pengguna',
+				selesai: 'Selesai'
+			}
 		},
-		{ name: 'kind', label: 'Jenis', options: toOptions(TICKET_KIND_LABELS) },
+		{ name: 'kind', label: 'Jenis', options: TICKET_KIND_LABELS },
 		{
 			name: 'overdue',
 			label: 'Tenggat',
-			options: [
-				{ value: 'true', label: 'Lewat tenggat' },
-				{ value: 'false', label: 'Masih dalam tenggat' }
-			]
+			options: { true: 'Lewat tenggat', false: 'Masih dalam tenggat' }
 		}
 	]}
 />
 
 {#if data.tickets.length}
 	<RowList
+		icon={LifeBuoy}
 		rows={data.tickets.map((ticket) => ({
 			key: ticket.id,
 			href: resolve('/admin/tiket/[id]', { id: String(ticket.id) }),
@@ -65,6 +63,10 @@
 			/>{/snippet}
 	</RowList>
 {:else}
-	<Empty title="Tidak ada tiket" description="Tidak ada tiket untuk filter ini." icon={LifeBuoy} />
+	<Empty
+		title="Tidak ada tiket"
+		description="Tidak ada tiket untuk filter ini."
+		mascot="santriwati-cheer"
+	/>
 {/if}
 <Pagination meta={data.meta} />

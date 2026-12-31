@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { TriangleAlert } from '@lucide/svelte';
+	import Mascot from '#lib/mascot/Mascot.svelte';
+	import type { Pose } from '#lib/mascot/poses.js';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import type { PageProps } from './$types';
@@ -9,6 +12,13 @@
 		const value = data.deadlines[status];
 		return value ? ` Batasnya ${value} jam.` : '';
 	};
+	const guides: Pose[] = [
+		'annisa-cheer',
+		'santri-point',
+		'penjahit-wave',
+		'koki-wave',
+		'kurir-carry'
+	];
 	const steps = $derived([
 		[
 			'Pilih produk',
@@ -38,30 +48,48 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl">
-	<PageHeader title="Cara belanja" description="Lima langkah dari memilih sampai diterima." />
+	<PageHeader
+		title="Cara belanja"
+		description="Lima langkah dari memilih sampai diterima."
+		mascot="nenek-wave"
+	/>
 
-	<ol class="flex flex-col gap-3">
+	<ol class="flex flex-col gap-3 sm:gap-4">
 		{#each steps as [title, text], index (title)}
-			<li class="reveal flex gap-4 rounded-2xl border bg-card p-4 sm:p-6">
-				<span
-					class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
-					aria-hidden="true"
-				>
-					{index + 1}
-				</span>
-				<div>
-					<h2 class="font-bold">{title}</h2>
-					<p class="mt-1 text-muted-foreground">{text}</p>
+			<li
+				class="reveal relative flex gap-3 overflow-hidden rounded-2xl border bg-card p-3 shadow-sm sm:items-center sm:gap-5 sm:rounded-3xl sm:p-6"
+			>
+				<span class="absolute inset-y-0 left-0 w-1.5 bg-primary" aria-hidden="true"></span>
+				<div class="flex shrink-0 flex-col items-center gap-1 pl-1">
+					<span
+						class="flex size-8 items-center justify-center rounded-full bg-gold font-extrabold text-foreground sm:size-10"
+						aria-hidden="true"
+					>
+						{index + 1}
+					</span>
+					<Mascot pose={guides[index]} class="size-14 sm:hidden" />
+				</div>
+				<div class="min-w-0 flex-1">
+					<h2 class="font-bold sm:text-lg">{title}</h2>
+					<p class="mt-1 text-sm text-muted-foreground sm:text-base">{text}</p>
+				</div>
+				<div class="hidden shrink-0 rounded-full bg-secondary/70 sm:block">
+					<Mascot pose={guides[index]} class="size-32" />
 				</div>
 			</li>
 		{/each}
 	</ol>
 
-	<section class="mt-6 rounded-2xl border bg-warning p-4 text-warning-foreground sm:p-6">
-		<h2 class="font-bold">Ada masalah?</h2>
-		<p class="mt-1">
-			Ajukan komplain dari halaman pesanan <strong>sebelum</strong> pesanan selesai, sertakan foto.
-		</p>
+	<section
+		class="mt-6 flex items-start gap-3 rounded-2xl border bg-warning p-4 text-warning-foreground sm:p-6"
+	>
+		<TriangleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+		<div>
+			<h2 class="font-bold">Ada masalah?</h2>
+			<p class="mt-1">
+				Ajukan komplain dari halaman pesanan <strong>sebelum</strong> pesanan selesai, sertakan foto.
+			</p>
+		</div>
 	</section>
 
 	<div class="mt-6 flex flex-wrap gap-3">

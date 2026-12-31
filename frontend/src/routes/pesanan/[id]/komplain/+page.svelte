@@ -37,8 +37,11 @@
 	<FormMessage message={failure?.message} />
 
 	{#if data.dispute}
-		<section class="rounded-2xl border bg-card p-4 sm:p-6">
-			<h2 class="font-bold">Masalah yang dilaporkan</h2>
+		<section class="rounded-2xl border border-l-4 border-l-gold bg-card p-4 shadow-sm sm:p-6">
+			<h2 class="flex items-center gap-2 font-bold">
+				<MessageSquareWarning class="size-5 text-warning-foreground" aria-hidden="true" />
+				Masalah yang dilaporkan
+			</h2>
 			<p class="mt-2 whitespace-pre-line">{data.dispute.reason}</p>
 			<p class="mt-2 text-xs text-muted-foreground">{formatWib(data.dispute.created_at)}</p>
 			{#if data.dispute.resolution}
@@ -127,7 +130,7 @@
 		<Empty
 			title="Komplain tidak tersedia"
 			description="Komplain bisa diajukan setelah pesanan dibayar dan sebelum selesai. Untuk hal lain, buat tiket bantuan."
-			icon={MessageSquareWarning}
+			mascot="ustadz-point"
 		>
 			<Button variant="outline" class="h-11 px-4" href="/tiket/baru">Buat tiket bantuan</Button>
 		</Empty>

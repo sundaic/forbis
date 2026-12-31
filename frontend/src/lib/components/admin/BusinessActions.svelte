@@ -45,7 +45,7 @@
 		{#if unsigned}
 			<Countersign versionId={unsigned} name={adminName} {form} />
 		{:else if status === 'menunggu_ttd'}
-			<p class="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
+			<p class="rounded-2xl border border-dashed bg-card p-4 text-sm text-muted-foreground">
 				Menunggu mitra menandatangani perjanjian. Tanda tangan Forbis menyusul setelahnya.
 			</p>
 		{/if}

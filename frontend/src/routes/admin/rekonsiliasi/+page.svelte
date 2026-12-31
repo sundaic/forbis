@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
+	import { Scale } from '@lucide/svelte';
+	import Section from '#lib/components/admin/Section.svelte';
 	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import Notices from '#lib/components/admin-money/Notices.svelte';
 	import Records from '#lib/components/admin-money/Records.svelte';
@@ -30,7 +32,7 @@
 />
 <Notices {form} />
 
-<section class="mb-6 rounded-2xl border bg-card p-4 sm:p-6">
+<Section title="Cocokkan saldo" icon={Scale} class="mb-6">
 	<form
 		method="post"
 		action="?/reconcile"
@@ -43,7 +45,7 @@
 		<Field name="note" label="Catatan" maxlength={300} value={values?.note} />
 		<Button type="submit" class="min-h-11 justify-self-start px-5">Cocokkan</Button>
 	</form>
-</section>
+</Section>
 
 <h2 class="mb-3 text-lg font-bold">Riwayat</h2>
 <Filters

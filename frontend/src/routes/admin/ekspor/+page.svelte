@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Download } from '@lucide/svelte';
+	import Section from '#lib/components/admin/Section.svelte';
 	import Field from '#lib/components/Field.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -7,7 +8,7 @@
 
 <PageHeader title="Ekspor" description="Unduh data keuangan sebagai CSV." noindex />
 
-<section class="max-w-xl rounded-2xl border bg-card p-4 sm:p-6">
+<Section title="Unduh CSV" icon={Download} class="max-w-xl">
 	<!-- A file download, so the client router must stay out of it. -->
 	<form
 		method="get"
@@ -33,4 +34,4 @@
 			<Download aria-hidden="true" /> Unduh CSV
 		</Button>
 	</form>
-</section>
+</Section>

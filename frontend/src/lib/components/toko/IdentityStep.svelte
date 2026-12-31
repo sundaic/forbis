@@ -88,7 +88,7 @@
 				rel="noopener"
 				class="inline-flex min-h-11 items-center self-start text-sm font-semibold text-primary underline"
 			>
-				Lihat {item.label.toLowerCase()}
+				Lihat {item.label.replace(/^./, (first) => first.toLowerCase())}
 			</a>
 		{/if}
 	</div>

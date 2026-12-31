@@ -12,14 +12,17 @@
 	let { images, error }: { images: ImageOut[]; error?: string } = $props();
 </script>
 
-<section class="rounded-2xl border bg-card p-4 sm:p-6" aria-labelledby="photos">
+<section
+	class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6"
+	aria-labelledby="photos"
+>
 	<h2 id="photos" class="text-lg font-bold">Foto ({images.length}/{MAX})</h2>
 	<p class="mb-3 text-sm text-muted-foreground">Foto pertama jadi sampul di katalog.</p>
 
 	{#if images.length}
 		<ul class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
 			{#each images as image, i (image.id)}
-				<li class="flex flex-col gap-2">
+				<li class="flex flex-col gap-2 [&_summary]:w-full [&_summary]:justify-center">
 					<div class="relative aspect-square overflow-hidden rounded-xl border bg-muted">
 						<img src={image.url} alt={`Foto ${i + 1}`} class="size-full object-cover" />
 						{#if i === 0}
@@ -73,9 +76,9 @@
 			action="?/photo"
 			enctype="multipart/form-data"
 			{@attach enhance(busy)}
-			class="flex flex-wrap items-end gap-3"
+			class="flex flex-col items-start gap-3"
 		>
-			<div class="min-w-0 flex-1">
+			<div class="w-full min-w-0">
 				<Field
 					name="photo"
 					label="Tambah foto"

@@ -1,14 +1,16 @@
 <script lang="ts">
-	import { ShoppingBag, Store, Truck, Wrench } from '@lucide/svelte';
+	import { MapPin, Store, Truck, Wrench } from '@lucide/svelte';
 	import { enhance } from '$app/forms';
 	import BackLink from '#lib/components/buyer/BackLink.svelte';
 	import OrderItems from '#lib/components/buyer/OrderItems.svelte';
+	import Steps from '#lib/components/buyer/Steps.svelte';
 	import Empty from '#lib/components/Empty.svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
+	import { formatRupiah } from '#lib/format.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -31,7 +33,8 @@
 	const method = $derived(chosen ?? form?.values?.delivery_method ?? methods[0]?.value);
 	const subtotal = $derived(data.items.reduce((sum, item) => sum + item.price * item.qty, 0));
 	const soldOut = $derived(data.items.filter((item) => !item.available));
-	const card = 'rounded-2xl border bg-card p-4 sm:p-6';
+	const card = 'rounded-2xl border bg-card p-3 shadow-sm sm:rounded-3xl sm:p-6';
+	const blocked = $derived(soldOut.length > 0 || !business?.orderable);
 </script>
 
 <BackLink href="/keranjang" label="Kembali ke keranjang" />
@@ -41,29 +44,30 @@
 	<Empty
 		title="Tidak ada barang untuk dipesan"
 		description="Barang dari usaha ini sudah tidak ada di keranjangmu."
-		icon={ShoppingBag}
+		mascot="santri-think"
 	>
 		<Button class="h-11 px-4" href="/keranjang">Buka keranjang</Button>
 		<Button variant="outline" class="h-11 px-4" href="/pesanan">Lihat pesananku</Button>
 	</Empty>
 {:else}
+	<Steps current={1} />
 	<form
 		method="POST"
 		{@attach enhance(busy)}
-		class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_24rem]"
+		class="flex flex-col gap-3 sm:gap-4 lg:grid lg:grid-cols-[1fr_24rem] lg:items-start max-sm:[&_:is(input,textarea)]:scroll-mb-32"
 	>
 		<input type="hidden" name="client_key" value={form?.values?.client_key ?? data.clientKey} />
 		{#each data.items as item (item.id)}
 			<input type="hidden" name="item" value="{item.id}:{item.qty}:{item.slug}" />
 		{/each}
 
-		<div class="space-y-4">
+		<div class="space-y-3 sm:space-y-4">
 			<fieldset class={card}>
 				<legend class="float-left mb-3 w-full font-bold">Cara terima pesanan</legend>
 				<div class="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
 					{#each methods as option (option.value)}
 						<label
-							class="flex cursor-pointer items-center gap-3 rounded-xl border p-3 has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-3 has-focus-visible:ring-ring/30"
+							class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition-colors has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-3 has-focus-visible:ring-ring/30"
 						>
 							<input
 								type="radio"
@@ -88,7 +92,9 @@
 			</fieldset>
 
 			<section class="{card} space-y-4">
-				<h2 class="font-bold">Data penerima</h2>
+				<h2 class="flex items-center gap-2 font-bold">
+					<MapPin class="size-5 text-primary" aria-hidden="true" /> Data penerima
+				</h2>
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<Field
 						name="recipient_name"
@@ -159,8 +165,8 @@
 			<FormMessage message={form?.message} />
 			<Button
 				type="submit"
-				class="h-12 w-full text-base font-bold"
-				disabled={soldOut.length > 0 || !business.orderable}
+				class="h-12 w-full text-base font-bold max-sm:hidden"
+				disabled={blocked}
 			>
 				Kirim pesanan
 			</Button>
@@ -168,5 +174,17 @@
 				Belum perlu bayar. Penjual mengirim harga akhir dulu, kamu yang memutuskan.
 			</p>
 		</aside>
+
+		<div
+			class="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 -mx-3 flex items-center gap-3 border-t bg-card px-3 py-2 sm:hidden"
+		>
+			<div class="min-w-0 flex-1">
+				<p class="text-xs text-muted-foreground">
+					{method === 'kurir' ? 'Perkiraan total' : 'Total'}
+				</p>
+				<p class="font-extrabold text-primary tabular-nums">{formatRupiah(subtotal)}</p>
+			</div>
+			<Button type="submit" class="h-11 px-5 font-bold" disabled={blocked}>Kirim pesanan</Button>
+		</div>
 	</form>
 {/if}

@@ -29,7 +29,7 @@
 	action="?/save"
 	enctype="multipart/form-data"
 	{@attach enhance(busy)}
-	class="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+	class="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6"
 >
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 		<Field
@@ -100,9 +100,9 @@
 		/>
 	{/if}
 
-	<details class="rounded-xl border p-3">
-		<summary class="min-h-11 cursor-pointer text-sm font-semibold">Info tambahan</summary>
-		<div class="mt-2 flex flex-col gap-4">
+	<details class="rounded-xl border px-3">
+		<summary class="cursor-pointer py-3 text-sm font-semibold">Info tambahan</summary>
+		<div class="mt-2 mb-3 flex flex-col gap-4">
 			<Field
 				name="origin"
 				label="Asal barang"

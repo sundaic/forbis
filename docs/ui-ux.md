@@ -86,8 +86,20 @@ Beranda (ponsel)          Bayar                     Daftar mitra
 ## Bahasa
 Sederhana dan santun. Salam "Assalamu'alaikum" di beranda pengguna dan email. Contoh: "Alhamdulillah, pembayaran diterima." Hindari istilah teknis dan nada memaksa.
 
+## Sistem desain
+| Pola | Aturan |
+|---|---|
+| Panel brand | gradasi hijau tua dengan motif bintang (`panel-brand pattern-stars`): hero, banner halaman, kaki halaman |
+| `PageHeader` | judul polos bergaris emas; dengan `mascot` menjadi banner berkarakter (bergerak dari lebar tablet) |
+| `Empty` | keadaan kosong; dengan `mascot` menampilkan karakter diam sebagai ganti ikon |
+| Kartu 3D | `lift`: terangkat saat hover, miring mengikuti mouse, mengecil saat ditekan |
+| Tombol 3D | tombol pil hijau atau emas punya sisi bawah dan turun saat ditekan |
+| Jeda | setiap adegan yang bergerak terus punya tombol jeda (WCAG 2.2.2); pilihan disimpan di perangkat |
+
+Miring dan kilau hanya untuk mouse; sentuhan tetap mendapat efek tekan. Kelasnya dirinci di `frontend.md`, maskot di `karakter-3d.md`.
+
 ## Gerak
-150 sampai 250 ms, hanya untuk memperjelas perubahan. Hormati `prefers-reduced-motion`.
+Transisi antarmuka sekitar 120 sampai 250 ms; animasi masuk dan lompatan maskot paling lama 0,6 detik. `prefers-reduced-motion` mematikan efek dan memulai adegan 3D dalam keadaan jeda.
 
 ## Gerbang kualitas
 - [ ] Prototipe layar kunci di ponsel, tablet, dan laptop disetujui sebelum dikodekan penuh.

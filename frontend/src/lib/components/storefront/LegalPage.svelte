@@ -7,8 +7,10 @@
 </script>
 
 <div class="mx-auto max-w-3xl">
-	<PageHeader {title} description="Versi {version}" />
-	<article class="rounded-2xl border bg-card p-4 sm:p-8">
+	<PageHeader {title} description="Versi {version}" mascot="ustadz-point" />
+	<article
+		class="rounded-2xl border border-t-4 border-t-primary bg-card p-4 shadow-sm sm:rounded-3xl sm:p-10"
+	>
 		<Markdown {blocks} />
 	</article>
 </div>

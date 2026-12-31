@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
-	import Facts from '#lib/components/admin-money/Facts.svelte';
+	import { HandCoins } from '@lucide/svelte';
 	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import Fold from '#lib/components/admin-money/Fold.svelte';
 	import Notices from '#lib/components/admin-money/Notices.svelte';
@@ -23,15 +23,23 @@
 <PageHeader title="Infaq" description="Dana infaq terkumpul dan penyalurannya." noindex />
 <Notices {form} />
 
-<section class="mb-4 rounded-2xl border bg-card p-4 sm:p-6">
-	<p class="text-sm text-muted-foreground">Saldo belum disalurkan</p>
-	<p class="mb-4 text-3xl font-bold tabular-nums">{formatRupiah(data.summary.balance)}</p>
-	<Facts
-		rows={[
-			['Terkumpul', formatRupiah(data.summary.collected)],
-			['Sudah disalurkan', formatRupiah(data.summary.disbursed)]
-		]}
-	/>
+<section
+	class="panel-brand pattern-stars mb-3 overflow-hidden rounded-2xl p-4 sm:rounded-3xl sm:p-6"
+>
+	<p class="flex items-center gap-2 text-sm text-primary-foreground/85">
+		<HandCoins class="size-4" aria-hidden="true" /> Saldo belum disalurkan
+	</p>
+	<p class="mb-3 text-3xl font-extrabold break-words tabular-nums sm:text-4xl">
+		{formatRupiah(data.summary.balance)}
+	</p>
+	<dl class="grid grid-cols-1 gap-2 min-[22rem]:grid-cols-2">
+		{#each [['Terkumpul', data.summary.collected], ['Sudah disalurkan', data.summary.disbursed]] as const as [label, amount] (label)}
+			<div class="rounded-xl bg-white/10 px-3 py-2">
+				<dt class="text-xs text-primary-foreground/85">{label}</dt>
+				<dd class="font-bold break-words tabular-nums">{formatRupiah(amount)}</dd>
+			</div>
+		{/each}
+	</dl>
 </section>
 
 <div class="mb-4">

@@ -6,7 +6,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import FilterBar from '#lib/components/admin/FilterBar.svelte';
+	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import RowList from '#lib/components/admin/RowList.svelte';
 	import { formatWib } from '#lib/format.js';
 
@@ -14,13 +14,20 @@
 </script>
 
 <PageHeader title="Usaha" description="Verifikasi dan pengawasan mitra." noindex />
-<FilterBar
-	search="Cari nama usaha, pemilik, atau email"
-	selects={[{ name: 'status', label: 'Status', options: data.statuses }]}
+<Filters
+	fields={[
+		{ name: 'q', label: 'Cari nama usaha, pemilik, atau email', type: 'search' },
+		{
+			name: 'status',
+			label: 'Status',
+			options: Object.fromEntries(data.statuses.map((s) => [s.value, s.label]))
+		}
+	]}
 />
 
 {#if data.businesses.length}
 	<RowList
+		icon={Store}
 		rows={data.businesses.map((business) => ({
 			key: business.id,
 			href: resolve('/admin/usaha/[id]', { id: String(business.id) }),
@@ -40,6 +47,10 @@
 			/>{/snippet}
 	</RowList>
 {:else}
-	<Empty title="Tidak ada usaha" description="Coba ubah filter atau kata kuncinya." icon={Store} />
+	<Empty
+		title="Tidak ada usaha"
+		description="Coba ubah filter atau kata kuncinya."
+		mascot="santri-think"
+	/>
 {/if}
 <Pagination meta={data.meta} />

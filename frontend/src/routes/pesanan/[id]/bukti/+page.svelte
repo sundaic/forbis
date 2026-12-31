@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Printer, Receipt } from '@lucide/svelte';
+	import { CircleCheck, Printer } from '@lucide/svelte';
 	import { onMount } from 'svelte';
 	import BackLink from '#lib/components/buyer/BackLink.svelte';
 	import OrderItems from '#lib/components/buyer/OrderItems.svelte';
@@ -44,15 +44,18 @@
 	<Empty
 		title="Belum ada bukti pembayaran"
 		description="Bukti muncul setelah pembayaran diterima."
-		icon={Receipt}
+		mascot="santri-think"
 	/>
 {:else}
 	<article
-		class="mx-auto max-w-xl rounded-2xl border bg-card p-4 sm:p-8 print:max-w-none print:border-0 print:p-0"
+		class="rise mx-auto max-w-xl rounded-2xl border border-t-4 border-t-primary bg-card p-4 shadow-sm sm:rounded-3xl sm:p-8 print:max-w-none print:border-0 print:p-0 print:shadow-none"
 	>
 		<div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4">
 			<Logo />
-			<span class="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+			<span
+				class="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground"
+			>
+				<CircleCheck class="size-4" aria-hidden="true" />
 				LUNAS{data.sandbox ? ' (SANDBOX)' : ''}
 			</span>
 		</div>
@@ -73,7 +76,7 @@
 				infaq={data.order.infaq_amount}
 			/>
 		</div>
-		<p class="mt-4 flex justify-between gap-4 rounded-xl bg-muted p-3 font-bold">
+		<p class="mt-4 flex justify-between gap-4 rounded-xl bg-primary/10 p-3 font-bold text-primary">
 			<span>Total dibayar</span>
 			<span class="tabular-nums">
 				{formatRupiah(data.payment.total_amount ?? data.payment.amount)}

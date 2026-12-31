@@ -15,7 +15,7 @@
 
 <span
 	class={[
-		'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
+		'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold before:size-1.5 before:shrink-0 before:rounded-full before:bg-current',
 		tones[status.tone]
 	]}
 >

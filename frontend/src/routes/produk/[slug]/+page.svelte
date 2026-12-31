@@ -1,5 +1,13 @@
 <script lang="ts">
-	import { ChevronRight, MapPin, MessageCircle, Share2 } from '@lucide/svelte';
+	import {
+		ChevronRight,
+		HandHeart,
+		MapPin,
+		MessageCircle,
+		Share2,
+		ShieldCheck,
+		ShieldAlert
+	} from '@lucide/svelte';
 	import { page } from '$app/state';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import BuyBox from '#lib/components/storefront/BuyBox.svelte';
@@ -15,6 +23,12 @@
 	let { data, form }: PageProps = $props();
 
 	type Outcome = FormState & { added?: boolean; reported?: boolean };
+
+	const trust = [
+		{ icon: ShieldCheck, text: 'Bayar lewat Forbis' },
+		{ icon: ShieldAlert, text: 'Ada jalur komplain' },
+		{ icon: HandHeart, text: 'Sebagian jadi infaq' }
+	];
 
 	const product = $derived(data.product);
 	const store = $derived(product.business);
@@ -70,28 +84,45 @@
 		</div>
 
 		<div class="flex min-w-0 flex-col gap-2 sm:gap-4">
-			<div class="flex flex-col gap-1.5 rounded-2xl border bg-card p-3 sm:gap-3 sm:p-6">
+			<div
+				class="flex flex-col gap-2 rounded-2xl border bg-card p-3 shadow-lg shadow-primary/5 sm:gap-4 sm:rounded-3xl sm:p-6"
+			>
 				<h1 class="text-base leading-snug font-bold sm:text-[clamp(1.375rem,1.2rem+1vw,1.875rem)]">
 					{product.name}
 				</h1>
-				<p class="text-xl font-bold text-primary tabular-nums sm:text-3xl">
-					{#if product.price_is_from}<span class="mr-1 text-base font-medium">Mulai</span>{/if}
-					{formatRupiah(product.price)}
-				</p>
+				<div
+					class="panel-brand pattern-stars flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 sm:rounded-2xl sm:px-5 sm:py-4"
+				>
+					<p class="text-2xl font-extrabold tabular-nums sm:text-4xl">
+						{#if product.price_is_from}<span class="mr-1 text-base font-medium">Mulai</span>{/if}
+						{formatRupiah(product.price)}
+					</p>
+					<p
+						class={[
+							'rounded-full bg-card px-3 py-1 text-xs font-bold',
+							product.available ? 'text-primary' : 'text-destructive'
+						]}
+					>
+						{product.available ? '● Tersedia' : '● Habis'}
+					</p>
+				</div>
 				<Labels labels={product.labels} />
-				<p class="text-sm font-semibold">
-					{#if product.available}
-						<span class="text-primary">● Tersedia</span>
-					{:else}
-						<span class="text-destructive">● Habis</span>
-					{/if}
-				</p>
 				<BuyBox
 					orderable={product.orderable}
 					available={product.available}
 					message={reportState ? undefined : outcome?.message}
 					added={outcome?.added}
 				/>
+				<ul class="grid grid-cols-3 gap-1.5 text-center sm:gap-2">
+					{#each trust as item (item.text)}
+						<li
+							class="flex flex-col items-center gap-1 rounded-xl bg-secondary/60 px-1 py-2 text-[0.7rem] leading-tight font-semibold sm:text-xs"
+						>
+							<item.icon class="size-4 text-primary sm:size-5" aria-hidden="true" />
+							{item.text}
+						</li>
+					{/each}
+				</ul>
 				<Button
 					variant="ghost"
 					href={data.shareUrl}
@@ -104,40 +135,54 @@
 				</Button>
 			</div>
 
-			<section aria-labelledby="toko" class="rounded-2xl border bg-card p-4 sm:p-6">
+			<section
+				aria-labelledby="toko"
+				class="overflow-hidden rounded-2xl border bg-card sm:rounded-3xl"
+			>
 				<h2 id="toko" class="sr-only">Penjual</h2>
-				<div class="flex items-center gap-3">
-					<StoreLogo src={store.logo_url} class="size-14" />
-					<div class="min-w-0 flex-1">
-						<p class="truncate font-bold">{store.name}</p>
-						<p class="flex items-center gap-1 text-sm text-muted-foreground">
-							<MapPin class="size-3.5 shrink-0" aria-hidden="true" />
-							<span class="truncate">{store.city ?? 'Kota belum diisi'}</span>
-							<span>· {store.is_open ? 'Buka' : 'Tutup'}</span>
+				<div class="panel-brand pattern-stars h-10 sm:h-14"></div>
+				<div class="px-4 pb-4 sm:px-6 sm:pb-6">
+					<div class="relative -mt-6 flex items-end gap-3">
+						<StoreLogo src={store.logo_url} class="size-16 border-4 border-card" />
+						<p
+							class={[
+								'mb-0.5 rounded-full px-3 py-1 text-xs font-bold',
+								store.is_open ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+							]}
+						>
+							{store.is_open ? '● Buka' : '○ Tutup'}
 						</p>
 					</div>
-				</div>
-				<div class="mt-4 flex flex-wrap gap-2">
-					<Button href="/usaha/{store.slug}" variant="outline" class="min-h-11 rounded-full px-5">
-						Lihat toko
-					</Button>
-					{#if data.chatUrl}
-						<Button
-							href={data.chatUrl}
-							variant="outline"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="min-h-11 rounded-full px-5"
-						>
-							<MessageCircle aria-hidden="true" />
-							WhatsApp
+					<p class="mt-2 truncate text-lg font-bold">{store.name}</p>
+					<p class="flex items-center gap-1 text-sm text-muted-foreground">
+						<MapPin class="size-3.5 shrink-0" aria-hidden="true" />
+						<span class="truncate">{store.city ?? 'Kota belum diisi'}</span>
+					</p>
+					<div class="mt-3 flex flex-wrap gap-2">
+						<Button href="/usaha/{store.slug}" variant="outline" class="min-h-11 rounded-full px-5">
+							Lihat toko
 						</Button>
-					{/if}
+						{#if data.chatUrl}
+							<Button
+								href={data.chatUrl}
+								variant="outline"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="min-h-11 rounded-full px-5"
+							>
+								<MessageCircle aria-hidden="true" />
+								WhatsApp
+							</Button>
+						{/if}
+					</div>
 				</div>
 			</section>
 
-			<section aria-labelledby="deskripsi" class="rounded-2xl border bg-card p-4 sm:p-6">
-				<h2 id="deskripsi" class="text-lg font-bold">Deskripsi</h2>
+			<section
+				aria-labelledby="deskripsi"
+				class="rounded-2xl border bg-card p-4 sm:rounded-3xl sm:p-6"
+			>
+				<h2 id="deskripsi" class="title-accent text-lg font-bold">Deskripsi</h2>
 				<p class="mt-2 leading-relaxed whitespace-pre-line">
 					{product.description || 'Penjual belum menulis deskripsi.'}
 				</p>
@@ -161,7 +206,9 @@
 
 {#if data.related.length}
 	<section aria-labelledby="terkait" class="@container mt-10">
-		<h2 id="terkait" class="mb-3 text-lg font-bold">Produk lain di {product.category.name}</h2>
+		<h2 id="terkait" class="title-accent mb-3 text-lg font-bold">
+			Produk lain di {product.category.name}
+		</h2>
 		<ul class="grid grid-cols-2 gap-3 @lg:grid-cols-3 @3xl:grid-cols-4 @[58rem]:grid-cols-5">
 			{#each data.related as other (other.id)}
 				<li><ProductCard product={other} /></li>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Undo2 } from '@lucide/svelte';
 	import BackLink from '#lib/components/buyer/BackLink.svelte';
 	import RefundCard from '#lib/components/buyer/RefundCard.svelte';
 	import Empty from '#lib/components/Empty.svelte';
@@ -27,7 +26,7 @@
 		<Empty
 			title="Tidak ada pengembalian dana"
 			description="Pesanan ini tidak punya dana yang perlu dikembalikan."
-			icon={Undo2}
+			mascot="santriwati-think"
 		/>
 	{/each}
 </div>

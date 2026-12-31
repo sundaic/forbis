@@ -2,7 +2,7 @@
 	import { ArrowRight, BadgeCheck, HandHeart, MapPin, ScrollText, Store } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import Empty from '#lib/components/Empty.svelte';
-	import Hero3D from '#lib/components/Hero3D.svelte';
+	import PasarSantri from '#lib/components/PasarSantri.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import type { PageProps } from './$types';
 
@@ -47,43 +47,49 @@
 
 <!-- Paths below belong to the route contract in docs/frontend.md. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<section
-	class="pattern-stars relative overflow-hidden rounded-2xl bg-linear-to-br from-[#0b4f3b] via-primary to-[#0b3f4a] text-primary-foreground sm:rounded-3xl"
->
-	<div class="grid grid-cols-1 items-center gap-2 lg:grid-cols-2">
-		<div class="relative z-10 p-4 pb-0 sm:p-10 sm:pb-0 lg:pb-10">
-			<p class="text-xs font-semibold text-[#f5e6b3] sm:text-sm">Assalamu'alaikum</p>
+<section class="panel-brand pattern-stars relative overflow-hidden rounded-2xl sm:rounded-3xl">
+	<div class="grid grid-cols-1 items-center lg:grid-cols-[2fr_3fr]">
+		<div class="rise relative z-10 p-4 pb-0 sm:p-10 sm:pb-0 lg:pr-2 lg:pb-10">
+			<p
+				class="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#f5e6b3] sm:text-sm"
+			>
+				Assalamu'alaikum, saya Kang Forbi
+			</p>
 			<h1
-				class="mt-1 text-[clamp(1.35rem,0.7rem+3.6vw,3.25rem)] leading-tight font-extrabold sm:mt-2"
+				class="mt-2 text-[clamp(1.5rem,0.9rem+2.8vw,3rem)] leading-[1.1] font-extrabold tracking-tight"
 			>
 				Belanja berkah dari usaha alumni pesantren
 			</h1>
-			<p class="mt-3 hidden max-w-md text-primary-foreground/85 sm:block">{description}</p>
+			<p class="mt-3 hidden max-w-md text-primary-foreground/85 sm:block">
+				Ketuk lapak di pasar untuk melihat isinya. Harga dan akadnya jelas sebelum kamu bayar.
+			</p>
 			<div class="mt-3 flex flex-wrap gap-2 sm:mt-5 sm:gap-3">
 				<a
 					href="/katalog"
-					class="flex min-h-10 items-center gap-2 rounded-full bg-gold px-4 text-sm font-bold text-foreground transition hover:brightness-110 sm:min-h-12 sm:px-6 sm:text-base"
+					class="flex min-h-10 items-center gap-2 rounded-full bg-gold px-4 text-sm font-bold text-foreground shadow-lg shadow-black/20 transition hover:brightness-110 active:scale-95 sm:min-h-12 sm:px-6 sm:text-base"
 				>
 					Mulai belanja
 					<ArrowRight class="size-4" aria-hidden="true" />
 				</a>
 				<a
 					href="/toko/daftar"
-					class="flex min-h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold hover:bg-white/10 sm:min-h-12 sm:px-6 sm:text-base"
+					class="flex min-h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold transition hover:bg-white/10 active:scale-95 sm:min-h-12 sm:px-6 sm:text-base"
 				>
 					<Store class="size-4" aria-hidden="true" />
 					Buka toko
 				</a>
 			</div>
 		</div>
-		<div class="h-32 sm:h-80 lg:h-[28rem]"><Hero3D /></div>
+		<div class="h-60 sm:h-96 lg:h-[30rem]">
+			<PasarSantri categories={data.categories} />
+		</div>
 	</div>
 </section>
 
 <ul class="mt-2 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
 	{#each promises as item (item.title)}
 		<li
-			class="flex flex-col items-center gap-1 rounded-xl border bg-card p-2 text-center sm:flex-row sm:gap-3 sm:rounded-2xl sm:p-4 sm:text-left"
+			class="lift flex flex-col items-center gap-1 rounded-xl border bg-card p-2 text-center sm:flex-row sm:gap-3 sm:rounded-2xl sm:p-4 sm:text-left"
 		>
 			<span class="rounded-full bg-primary/10 p-1.5 text-primary sm:p-2.5">
 				<item.icon class="size-4 sm:size-5" aria-hidden="true" />
@@ -106,7 +112,7 @@
 				<li class="w-[calc((100%-2rem)/5)] min-w-13 shrink-0 sm:w-auto">
 					<a
 						href={`/katalog?category=${category.slug}`}
-						class="group flex flex-col items-center gap-1 text-[0.7rem] font-semibold sm:gap-2 sm:text-sm"
+						class="lift group flex flex-col items-center gap-1 rounded-2xl p-1 text-[0.7rem] font-semibold sm:gap-2 sm:text-sm"
 					>
 						<img
 							src={`/img/category-${artwork.includes(category.slug) ? category.slug : 'lainnya'}.webp`}
@@ -157,7 +163,7 @@
 				<li>
 					<a
 						href={`/usaha/${shop.slug}`}
-						class="flex h-full items-center gap-2 rounded-xl border bg-card p-2 text-xs transition hover:-translate-y-0.5 hover:shadow-lg sm:gap-3 sm:rounded-2xl sm:p-4 sm:text-base"
+						class="lift flex h-full items-center gap-2 rounded-xl border bg-card p-2 text-xs sm:gap-3 sm:rounded-2xl sm:p-4 sm:text-base"
 					>
 						{#if shop.logo_url}
 							<img
@@ -197,7 +203,7 @@
 		<li class="reveal">
 			<a
 				href={banner.href}
-				class="group relative flex min-h-28 items-end overflow-hidden rounded-2xl bg-primary sm:min-h-52 sm:rounded-3xl"
+				class="lift group relative flex min-h-28 items-end overflow-hidden rounded-2xl bg-primary sm:min-h-52 sm:rounded-3xl"
 			>
 				<img
 					src={banner.image}

@@ -8,6 +8,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
 	import Facts from './Facts.svelte';
+	import Section from './Section.svelte';
 	import type { AdminForm } from './types.js';
 
 	let {
@@ -22,10 +23,7 @@
 	] as const);
 </script>
 
-<section class="rounded-2xl border bg-card p-4 sm:p-6">
-	<h2 class="mb-3 flex items-center gap-2 text-lg font-bold">
-		<ShieldCheck class="size-5 text-primary" aria-hidden="true" /> Data identitas
-	</h2>
+<Section title="Data identitas" icon={ShieldCheck}>
 	{#if identity}
 		<Facts
 			items={[
@@ -66,4 +64,4 @@
 			</Button>
 		</form>
 	{/if}
-</section>
+</Section>

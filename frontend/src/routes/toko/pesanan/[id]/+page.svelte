@@ -1,6 +1,14 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { ArrowLeft, MessageCircle, Truck } from '@lucide/svelte';
+	import {
+		ArrowLeft,
+		Clock,
+		History,
+		MessageCircle,
+		Package,
+		Truck,
+		UserRound
+	} from '@lucide/svelte';
 	import { enhance } from '$app/forms';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
@@ -8,6 +16,8 @@
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import OfferForm from '#lib/components/toko/OfferForm.svelte';
 	import ReasonForm from '#lib/components/toko/ReasonForm.svelte';
+	import SectionTitle from '#lib/components/toko/SectionTitle.svelte';
+	import { STRIPS } from '#lib/components/toko/strips.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
 	import { formatRupiah, formatWib } from '#lib/format.js';
@@ -40,18 +50,32 @@
 <Button variant="ghost" href="/toko/pesanan" class="mb-2">
 	<ArrowLeft class="size-4" aria-hidden="true" />Semua pesanan
 </Button>
-<PageHeader title={`Pesanan #${order.id}`} description={formatWib(order.created_at)} noindex>
-	{#snippet actions()}<StatusBadge kind="order" value={order.status} />{/snippet}
-</PageHeader>
+<PageHeader title={`Pesanan #${order.id}`} description={formatWib(order.created_at)} noindex />
 
 <div class="flex flex-col gap-4">
 	<FormMessage success message={form && 'success' in form ? form.success : null} />
 	<FormMessage message={failure?.message} />
-	{#if order.deadline_at}
-		<p class="rounded-xl border border-gold/50 bg-warning/40 p-3 text-sm">
-			Batas waktu tahap ini: <strong>{formatWib(order.deadline_at)}</strong>
-		</p>
-	{/if}
+	<section
+		aria-label="Ringkasan pesanan"
+		class="rise relative overflow-hidden rounded-2xl border bg-card p-4 pl-5 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6 sm:pl-7"
+	>
+		<span
+			class={['absolute inset-y-0 left-0 w-1.5', STRIPS[statusLabel('order', order.status).tone]]}
+			aria-hidden="true"
+		></span>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<p class="text-2xl font-extrabold text-primary tabular-nums sm:text-3xl">
+				{formatRupiah(order.total)}
+			</p>
+			<StatusBadge kind="order" value={order.status} />
+		</div>
+		{#if order.deadline_at}
+			<p class="mt-2 flex items-start gap-2 rounded-xl bg-warning/50 p-2.5 text-sm">
+				<Clock class="mt-0.5 size-4 shrink-0 text-warning-foreground" aria-hidden="true" />
+				<span>Batas waktu tahap ini: <strong>{formatWib(order.deadline_at)}</strong></span>
+			</p>
+		{/if}
+	</section>
 
 	{#if order.dispute}
 		<section class="rounded-2xl border border-destructive/30 bg-destructive/10 p-4">
@@ -92,7 +116,7 @@
 			<Field
 				name="tracking_note"
 				label="Info pengiriman / catatan"
-				placeholder="Kurir, nomor resi, atau jam pengambilan"
+				placeholder="Kurir, resi, atau jam ambil"
 				value={failure?.values?.tracking_note ?? ''}
 				error={failure?.errors?.tracking_note}
 				maxlength={300}
@@ -107,8 +131,8 @@
 		</form>
 	{/if}
 
-	<section class="rounded-2xl border bg-card p-4 sm:p-6">
-		<h2 class="mb-2 text-lg font-bold">Barang</h2>
+	<section class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6">
+		<div class="mb-2"><SectionTitle icon={Package} title="Barang" /></div>
 		<ul class="divide-y">
 			{#each order.items as item (item.id)}
 				<li class="flex justify-between gap-3 py-2 text-sm">
@@ -137,8 +161,8 @@
 		</dl>
 	</section>
 
-	<section class="rounded-2xl border bg-card p-4 sm:p-6">
-		<h2 class="mb-2 text-lg font-bold">Penerima</h2>
+	<section class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6">
+		<div class="mb-2"><SectionTitle icon={UserRound} title="Penerima" /></div>
 		<p class="font-semibold">{order.recipient_name} · {order.recipient_phone}</p>
 		<p class="text-sm text-muted-foreground">{DELIVERY_LABELS[order.delivery_method]}</p>
 		{#if order.address}<p class="text-sm">{order.address}</p>{/if}
@@ -176,11 +200,20 @@
 		</div>
 	{/if}
 
-	<details class="rounded-2xl border bg-card p-4">
-		<summary class="min-h-11 cursor-pointer font-semibold">Riwayat pesanan</summary>
-		<ol class="mt-2 flex flex-col gap-3 border-l-2 pl-4 text-sm">
+	<details class="rounded-2xl border bg-card p-4 sm:rounded-3xl sm:p-6">
+		<summary class="cursor-pointer py-2.5 font-semibold">
+			<History class="mr-1 inline size-4 text-primary" aria-hidden="true" />Riwayat pesanan
+		</summary>
+		<ol class="mt-2 ml-2 flex flex-col gap-4 border-l-2 border-primary/25 pl-5 text-sm">
 			{#each order.events as event, i (i)}
-				<li>
+				<li class="relative">
+					<span
+						class={[
+							'absolute top-1 -left-[1.7rem] size-3 rounded-full ring-4 ring-card',
+							STRIPS[statusLabel('order', event.to_status).tone]
+						]}
+						aria-hidden="true"
+					></span>
 					<p class="font-semibold">{statusLabel('order', event.to_status).label}</p>
 					<p class="text-xs text-muted-foreground">{formatWib(event.created_at)} · {event.actor}</p>
 					{#if event.reason}<p>{event.reason}</p>{/if}

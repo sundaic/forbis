@@ -6,7 +6,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import FilterBar from '#lib/components/admin/FilterBar.svelte';
+	import Filters from '#lib/components/admin-money/Filters.svelte';
 	import RowList from '#lib/components/admin/RowList.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { formatRupiah } from '#lib/format.js';
@@ -15,31 +15,25 @@
 </script>
 
 <PageHeader title="Produk" description="Pantau dan turunkan produk yang melanggar." noindex />
-<FilterBar
-	search="Cari nama produk"
-	selects={[
+<Filters
+	fields={[
+		{ name: 'q', label: 'Cari nama produk', type: 'search' },
 		{
 			name: 'status',
 			label: 'Status',
-			options: [
-				{ value: 'aktif', label: 'Aktif' },
-				{ value: 'draf', label: 'Draf' },
-				{ value: 'nonaktif', label: 'Nonaktif' }
-			]
+			options: { aktif: 'Aktif', draf: 'Draf', nonaktif: 'Nonaktif' }
 		},
 		{
 			name: 'taken_down',
 			label: 'Moderasi',
-			options: [
-				{ value: 'true', label: 'Diturunkan' },
-				{ value: 'false', label: 'Tidak diturunkan' }
-			]
+			options: { true: 'Diturunkan', false: 'Tidak diturunkan' }
 		}
 	]}
 />
 
 {#if data.products.length}
 	<RowList
+		icon={Package}
 		rows={data.products.map((product) => ({
 			key: product.id,
 			href: resolve('/admin/produk/[id]', { id: String(product.id) }),
@@ -58,7 +52,7 @@
 	<Empty
 		title="Tidak ada produk"
 		description="Coba ubah filter atau kata kuncinya."
-		icon={Package}
+		mascot="santri-think"
 	/>
 {/if}
 <Pagination meta={data.meta} />

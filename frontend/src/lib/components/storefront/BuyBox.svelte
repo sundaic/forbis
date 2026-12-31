@@ -37,7 +37,9 @@
 				class="min-h-11 w-24 rounded-lg border border-input bg-card px-3 text-base tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
 			/>
 		</div>
+		<!-- data-buybar: the footer leaves room under these fixed buttons. -->
 		<div
+			data-buybar
 			class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 grid grid-cols-2 gap-2 border-t bg-card p-2 sm:static sm:border-0 sm:bg-transparent sm:p-0"
 		>
 			<Button
@@ -53,8 +55,6 @@
 				Pesan sekarang
 			</Button>
 		</div>
-		<!-- Room for the fixed buttons on phones. -->
-		<div class="h-12 sm:hidden"></div>
 	{:else}
 		<p class="rounded-lg bg-warning p-3 text-sm font-semibold text-warning-foreground">
 			{available

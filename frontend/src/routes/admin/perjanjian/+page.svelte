@@ -19,6 +19,7 @@
 
 {#if data.versions.length}
 	<RowList
+		icon={FileSignature}
 		rows={data.versions.map((version) => ({
 			key: version.id,
 			href: resolve('/admin/perjanjian/[id]', { id: String(version.id) }),
@@ -34,7 +35,7 @@
 	<Empty
 		title="Belum ada perjanjian"
 		description="Terbitkan versi pertama lewat CLI."
-		icon={FileSignature}
+		mascot="ustadz-point"
 	/>
 {/if}
 <Pagination meta={data.meta} />

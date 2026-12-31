@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { KeyRound, Store } from '@lucide/svelte';
+	import { DoorClosed, KeyRound, Landmark, Store, UserRoundPen } from '@lucide/svelte';
 	import { enhance } from '$app/forms';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
@@ -8,6 +8,7 @@
 	import BankFields from '#lib/components/toko/BankFields.svelte';
 	import Confirm from '#lib/components/toko/Confirm.svelte';
 	import ProfileFields from '#lib/components/toko/ProfileFields.svelte';
+	import SectionTitle from '#lib/components/toko/SectionTitle.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { busy } from '#lib/forms.js';
 	import { formatWib } from '#lib/format.js';
@@ -37,13 +38,30 @@
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- in-app paths -->
 
-<PageHeader title="Pengaturan toko" noindex />
+<PageHeader title="Pengaturan toko" mascot="santriwati-point" noindex />
 
 <div class="flex flex-col gap-4">
-	<section class="rounded-2xl border bg-card p-4 sm:p-6">
+	<section
+		class={[
+			'rounded-2xl border p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6',
+			business.is_open
+				? 'border-primary/40 bg-linear-to-br from-primary/10 to-card'
+				: 'border-gold/60 bg-linear-to-br from-warning/60 to-card'
+		]}
+	>
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<div class="flex items-center gap-3">
-				<Store class="size-6 text-primary" aria-hidden="true" />
+				<span
+					class={[
+						'flex size-11 shrink-0 items-center justify-center rounded-full',
+						business.is_open
+							? 'bg-primary text-primary-foreground'
+							: 'bg-warning text-warning-foreground'
+					]}
+					aria-hidden="true"
+				>
+					<Store class="size-5" />
+				</span>
 				<div>
 					<h2 class="font-bold">{business.is_open ? 'Toko buka' : 'Toko tutup sementara'}</h2>
 					<p class="text-sm text-muted-foreground">
@@ -76,9 +94,9 @@
 			action="?/profile"
 			enctype="multipart/form-data"
 			{@attach enhance(busy)}
-			class="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+			class="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6"
 		>
-			<h2 class="text-lg font-bold">Profil toko</h2>
+			<SectionTitle icon={UserRoundPen} title="Profil toko" />
 			<ProfileFields
 				values={{ ...business, ...profile.values }}
 				errors={profile.errors}
@@ -106,14 +124,14 @@
 		</form>
 	{/if}
 
-	<section class="rounded-2xl border bg-card p-4 sm:p-6">
-		<h2 class="text-lg font-bold">Rekening pencairan</h2>
-		<p class="mb-3 text-sm">
+	<section class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6">
+		<SectionTitle icon={Landmark} title="Rekening pencairan" />
+		<p class="my-3 rounded-xl bg-muted p-3 text-sm font-semibold">
 			{business.bank.bank_name} · {last4(business.bank.bank_account)} · {business.bank.bank_holder}
 		</p>
 		{#if writable}
 			<details open={form?.section === 'bank'}>
-				<summary class="min-h-11 cursor-pointer text-sm font-semibold text-primary">
+				<summary class="cursor-pointer py-3 text-sm font-semibold text-primary">
 					Ganti rekening
 				</summary>
 				<form method="POST" action="?/bank" {@attach enhance(busy)} class="flex flex-col gap-4">
@@ -145,7 +163,7 @@
 		{/if}
 		{#if data.history.length}
 			<details class="mt-3">
-				<summary class="min-h-11 cursor-pointer text-sm font-semibold">Riwayat penggantian</summary>
+				<summary class="cursor-pointer py-3 text-sm font-semibold">Riwayat penggantian</summary>
 				<ul class="divide-y text-sm">
 					{#each data.history as change (change.id)}
 						<li class="py-2">
@@ -163,8 +181,10 @@
 	</section>
 
 	{#if writable}
-		<section class="rounded-2xl border bg-card p-4 sm:p-6">
-			<h2 class="mb-1 text-lg font-bold">Tutup usaha</h2>
+		<section
+			class="rounded-2xl border bg-card p-4 shadow-sm shadow-primary/5 sm:rounded-3xl sm:p-6"
+		>
+			<div class="mb-1"><SectionTitle icon={DoorClosed} title="Tutup usaha" /></div>
 			<p class="mb-3 text-sm text-muted-foreground">
 				Hanya bisa bila tidak ada pesanan, saldo, atau komplain yang belum selesai.
 			</p>

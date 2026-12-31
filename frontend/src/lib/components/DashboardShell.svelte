@@ -28,9 +28,11 @@
 <div class="lg:grid lg:grid-cols-[15rem_1fr] lg:items-start lg:gap-6">
 	<nav
 		aria-label={label}
-		class="mb-2 sm:mb-4 lg:sticky lg:top-28 lg:mb-0 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:rounded-2xl lg:border lg:bg-card lg:p-3"
+		class="mb-2 sm:mb-4 lg:sticky lg:top-28 lg:mb-0 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:rounded-3xl lg:border lg:bg-card lg:p-2.5 lg:shadow-sm lg:shadow-primary/10"
 	>
-		<p class="hidden px-3 pt-1 pb-2 text-xs font-bold text-muted-foreground uppercase lg:block">
+		<p
+			class="panel-brand pattern-stars mb-2 hidden overflow-hidden rounded-2xl px-4 py-3 text-sm font-extrabold lg:block"
+		>
 			{label}
 		</p>
 		<ul
@@ -38,21 +40,31 @@
 				const link = list.querySelector<HTMLElement>(`a[href="${current}"]`);
 				if (link) list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
 			}}
-			class="relative flex [scrollbar-width:none] gap-1 overflow-x-auto lg:flex-col"
+			class="relative flex [scrollbar-width:none] gap-1.5 overflow-x-auto py-0.5 lg:flex-col lg:gap-1"
 		>
 			{#each items as item (item.href)}
+				{const active = $derived(current === item.href)}
 				<li class="shrink-0">
 					<a
 						href={item.href}
-						aria-current={current === item.href ? 'page' : undefined}
+						aria-current={active ? 'page' : undefined}
 						class={[
-							'flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap sm:min-h-11 sm:gap-2 sm:px-3 sm:text-sm',
-							current === item.href
-								? 'bg-primary text-primary-foreground'
-								: 'text-muted-foreground hover:bg-muted hover:text-foreground'
+							'group flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-11 sm:gap-2 sm:text-sm lg:rounded-2xl lg:border-transparent lg:px-2',
+							active
+								? 'flat border-primary bg-primary text-primary-foreground shadow-md shadow-primary/25'
+								: 'bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
 						]}
 					>
-						<item.icon class="size-4" />
+						<span
+							class={[
+								'flex items-center justify-center lg:size-8 lg:rounded-full',
+								active
+									? 'lg:bg-primary-foreground/15'
+									: 'text-primary lg:bg-primary/10 lg:group-hover:bg-card'
+							]}
+						>
+							<item.icon class="size-4" />
+						</span>
 						{item.label}
 					</a>
 				</li>

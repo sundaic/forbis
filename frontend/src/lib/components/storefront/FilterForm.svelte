@@ -20,7 +20,7 @@
 	} = $props();
 
 	const control =
-		'min-h-11 w-full rounded-lg border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30';
+		'min-h-11 w-full rounded-xl border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30';
 	const selects = $derived([
 		{ name: 'category', label: 'Kategori', all: 'Semua kategori', options: categories },
 		{ name: 'kind', label: 'Jenis', all: 'Barang dan jasa', options: kinds }

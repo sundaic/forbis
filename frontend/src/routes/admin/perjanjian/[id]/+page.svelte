@@ -2,7 +2,7 @@
 	import type { AdminForm } from '#lib/components/admin/types.js';
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
-	import { ArrowLeft, Download, Users } from '@lucide/svelte';
+	import { ArrowLeft, Download } from '@lucide/svelte';
 	import Empty from '#lib/components/Empty.svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
@@ -30,8 +30,8 @@
 	{/snippet}
 </PageHeader>
 
-<details class="mb-4 rounded-2xl border bg-card p-4 sm:p-6">
-	<summary class="min-h-11 cursor-pointer content-center font-bold">Baca isi perjanjian</summary>
+<details class="mb-4 rounded-2xl border bg-card px-3 py-1 shadow-sm sm:px-5 sm:py-2">
+	<summary class="cursor-pointer py-2.5 font-bold">Baca isi perjanjian</summary>
 	<div
 		class="mt-3 flex flex-col gap-3 text-sm break-words [&_h1]:text-lg [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5"
 	>
@@ -45,9 +45,9 @@
 <div class="mb-3"><FormMessage message={form?.success} success /></div>
 
 {#if agreement.businesses.length}
-	<ul class="flex flex-col gap-3">
+	<ul class="grid grid-cols-1 gap-2 xl:grid-cols-2 xl:items-start">
 		{#each agreement.businesses as partner (partner.business_id)}
-			<li class="flex flex-col gap-2 rounded-2xl border bg-card p-4">
+			<li class="flex min-w-0 flex-col gap-2 rounded-2xl border bg-card p-3 shadow-sm">
 				<p class="flex flex-wrap items-center gap-2 font-semibold">
 					<a
 						class="text-primary underline"
@@ -98,5 +98,5 @@
 		{/each}
 	</ul>
 {:else}
-	<Empty title="Belum ada yang menandatangani" icon={Users} />
+	<Empty title="Belum ada yang menandatangani" mascot="ustadz-point" />
 {/if}

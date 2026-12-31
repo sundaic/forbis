@@ -2,7 +2,6 @@
 	import type { AdminForm } from '#lib/components/admin/types.js';
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
-	import { Flag } from '@lucide/svelte';
 	import type { AdminReportOut } from '#lib/api/index.js';
 	import Empty from '#lib/components/Empty.svelte';
 	import Field from '#lib/components/Field.svelte';
@@ -11,8 +10,8 @@
 	import Pagination from '#lib/components/Pagination.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import ActionForm from '#lib/components/admin/ActionForm.svelte';
-	import FilterBar from '#lib/components/admin/FilterBar.svelte';
-	import { REPORT_TARGET_LABELS, toOptions } from '#lib/components/admin/labels.js';
+	import Filters from '#lib/components/admin-money/Filters.svelte';
+	import { REPORT_TARGET_LABELS } from '#lib/components/admin/labels.js';
 	import { formatWib } from '#lib/format.js';
 
 	let { data, form }: PageProps = $props();
@@ -28,18 +27,14 @@
 </script>
 
 <PageHeader title="Laporan" description="Aduan pengguna soal produk, usaha, atau akun." noindex />
-<FilterBar
-	selects={[
+<Filters
+	fields={[
 		{
 			name: 'status',
 			label: 'Status',
-			options: [
-				{ value: 'baru', label: 'Baru' },
-				{ value: 'ditindak', label: 'Ditindak' },
-				{ value: 'ditolak', label: 'Ditolak' }
-			]
+			options: { baru: 'Baru', ditindak: 'Ditindak', ditolak: 'Ditolak' }
 		},
-		{ name: 'target_type', label: 'Sasaran', options: toOptions(REPORT_TARGET_LABELS) }
+		{ name: 'target_type', label: 'Sasaran', options: REPORT_TARGET_LABELS }
 	]}
 />
 <!-- A filtered list drops the decided report together with its form. -->
@@ -48,10 +43,15 @@
 </div>
 
 {#if data.reports.length}
-	<ul class="flex flex-col gap-3">
+	<ul class="flex flex-col gap-2">
 		{#each data.reports as report (report.id)}
 			{const href = $derived(target(report))}
-			<li class="rounded-2xl border bg-card p-4">
+			<li
+				class={[
+					'rounded-2xl border border-l-4 bg-card p-3 shadow-sm sm:px-4',
+					report.status === 'baru' ? 'border-l-gold' : 'border-l-border'
+				]}
+			>
 				<p class="flex flex-wrap items-center gap-2 font-semibold break-words">
 					{REPORT_TARGET_LABELS[report.target_type]}:
 					{#if href}
@@ -113,6 +113,10 @@
 		{/each}
 	</ul>
 {:else}
-	<Empty title="Tidak ada laporan" description="Belum ada yang perlu ditangani." icon={Flag} />
+	<Empty
+		title="Tidak ada laporan"
+		description="Belum ada yang perlu ditangani."
+		mascot="santriwati-cheer"
+	/>
 {/if}
 <Pagination meta={data.meta} />

@@ -34,7 +34,8 @@
 		['menunggu_bayar', 'Menunggu pembayaran']
 	] as const;
 
-	const card = 'grid gap-4 rounded-2xl border bg-card p-4 sm:grid-cols-2 sm:p-6';
+	const card =
+		'grid min-w-0 grid-cols-1 gap-3 rounded-2xl border bg-card p-3 shadow-sm sm:grid-cols-2 sm:p-5';
 </script>
 
 <PageHeader title="Pengaturan" description="Berlaku untuk seluruh aplikasi." noindex />
@@ -48,6 +49,7 @@
 
 	<fieldset class={card}>
 		<legend class="sr-only">Saklar</legend>
+		<p class="font-bold sm:col-span-2" aria-hidden="true">Saklar</p>
 		<label class="flex min-h-11 items-center gap-3 font-medium">
 			<input
 				type="checkbox"
@@ -70,6 +72,7 @@
 
 	<fieldset class={card}>
 		<legend class="sr-only">Batas dan biaya</legend>
+		<p class="font-bold sm:col-span-2" aria-hidden="true">Batas dan biaya</p>
 		{#each NUMBERS as [name, label, min, max] (name)}
 			<Field
 				{name}
@@ -85,8 +88,8 @@
 	</fieldset>
 
 	<fieldset class={card}>
-		<legend class="sr-only">Tenggat pesanan</legend>
-		<p class="font-bold sm:col-span-2">Tenggat pesanan (jam)</p>
+		<legend class="sr-only">Tenggat pesanan (jam)</legend>
+		<p class="font-bold sm:col-span-2" aria-hidden="true">Tenggat pesanan (jam)</p>
 		{#each DEADLINES as [name, label] (name)}
 			<Field
 				{name}
@@ -104,10 +107,11 @@
 		{/if}
 	</fieldset>
 
-	<details class="rounded-2xl border bg-card p-4 sm:p-6" open={Boolean(failure)}>
-		<summary class="min-h-11 cursor-pointer content-center font-bold">
-			Hari libur dan versi aplikasi
-		</summary>
+	<details
+		class="rounded-2xl border bg-card px-3 py-1 shadow-sm sm:px-5 sm:py-2"
+		open={Boolean(failure)}
+	>
+		<summary class="cursor-pointer py-2.5 font-bold"> Hari libur dan versi aplikasi </summary>
 		<div class="mt-3 flex flex-col gap-4">
 			<Field
 				name="holidays"
@@ -128,5 +132,7 @@
 		</div>
 	</details>
 
-	<Button type="submit" class="min-h-11 self-start px-6">Simpan pengaturan</Button>
+	<div class="rounded-2xl sm:sticky sm:bottom-2 sm:border sm:bg-card/95 sm:p-2 sm:shadow-lg">
+		<Button type="submit" class="min-h-11 w-full px-6 sm:w-auto">Simpan pengaturan</Button>
+	</div>
 </form>

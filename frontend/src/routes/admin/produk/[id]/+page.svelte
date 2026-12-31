@@ -2,7 +2,7 @@
 	import type { AdminForm } from '#lib/components/admin/types.js';
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
-	import { ArrowLeft } from '@lucide/svelte';
+	import { ArrowLeft, Package } from '@lucide/svelte';
 	import Field from '#lib/components/Field.svelte';
 	import FormMessage from '#lib/components/FormMessage.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
@@ -18,6 +18,7 @@
 
 	const product = $derived(data.product);
 	const verify = $derived(!product.halal_verified_at);
+	import Section from '#lib/components/admin/Section.svelte';
 </script>
 
 <PageHeader title={product.name} noindex>
@@ -36,7 +37,7 @@
 <div class="mb-4"><FormMessage message={form?.success} success /></div>
 
 <div class="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">
-	<section class="min-w-0 rounded-2xl border bg-card p-4 sm:p-6">
+	<Section title="Detail produk" icon={Package}>
 		{#if product.images?.length}
 			<ul class="mb-4 flex gap-3 overflow-x-auto">
 				{#each product.images as image, index (image.id)}
@@ -77,9 +78,12 @@
 			</a>
 			<StatusBadge kind="business" value={product.business.status} />
 		</p>
-	</section>
+	</Section>
 
-	<aside aria-label="Tindakan" class="flex flex-col gap-3">
+	<aside
+		aria-label="Tindakan"
+		class="flex min-w-0 flex-col gap-2 xl:sticky xl:top-28 xl:max-h-[calc(100dvh-8rem)] xl:overflow-y-auto"
+	>
 		<h2 class="text-lg font-bold">Tindakan</h2>
 		{#if product.taken_down_at}
 			<ActionForm

@@ -18,12 +18,17 @@
 </script>
 
 <AccountShell>
-	<PageHeader title="Buat tiket" description="Ceritakan kendalamu sejelas mungkin." noindex />
+	<PageHeader
+		title="Buat tiket"
+		description="Ceritakan kendalamu sejelas mungkin."
+		mascot="santriwati-think"
+		noindex
+	/>
 	<form
 		method="POST"
 		enctype="multipart/form-data"
 		{@attach enhance(busy)}
-		class="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+		class="rise flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm sm:rounded-3xl sm:p-6"
 	>
 		<FormMessage message={form?.message} />
 		<fieldset class="flex flex-col gap-2">
@@ -31,7 +36,7 @@
 			<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
 				{#each Object.entries(TICKET_KINDS) as [value, info] (value)}
 					<label
-						class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 has-checked:border-primary has-checked:bg-primary/5"
+						class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-3 has-checked:border-primary has-checked:bg-primary/5"
 					>
 						<input
 							type="radio"

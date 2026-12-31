@@ -19,6 +19,7 @@
 					height="800"
 					loading={index ? 'lazy' : 'eager'}
 					class="size-full object-cover sm:object-contain"
+					style={index ? undefined : 'view-transition-name: foto-produk'}
 				/>
 			</li>
 		{/each}

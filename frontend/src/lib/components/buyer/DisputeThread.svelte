@@ -13,6 +13,7 @@
 {#if messages.length === 0}
 	<Empty
 		title="Belum ada pesan"
+		mascot="ustadz-wave"
 		description={canReply
 			? 'Ceritakan detail atau kirim foto di bawah ini.'
 			: 'Tidak ada percakapan untuk komplain ini.'}
@@ -22,8 +23,10 @@
 		{#each messages as message (message.id)}
 			<li
 				class={[
-					'w-fit max-w-[85%] rounded-2xl border p-3',
-					message.mine ? 'ml-auto bg-primary/10' : 'bg-card'
+					'w-fit max-w-[85%] rounded-2xl border p-3 shadow-sm',
+					message.mine
+						? 'ml-auto rounded-br-sm border-primary/30 bg-primary/10'
+						: 'rounded-bl-sm bg-card'
 				]}
 			>
 				<p class="text-xs font-bold text-primary">

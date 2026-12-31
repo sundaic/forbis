@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Terjadi gangguan — Forbis</title>
+		<style>
+			body {
+				margin: 0;
+				min-height: 100dvh;
+				display: grid;
+				place-content: center;
+				justify-items: center;
+				gap: 0.75rem;
+				padding: 1rem;
+				text-align: center;
+				font-family: system-ui, sans-serif;
+				background: #fbf9f4;
+				color: #1c2420;
+			}
+			img {
+				width: 9rem;
+				height: auto;
+			}
+			h1 {
+				margin: 0;
+				font-size: 1.4rem;
+			}
+			p {
+				margin: 0;
+				color: #56615b;
+			}
+			a {
+				margin-top: 0.5rem;
+				padding: 0.75rem 1.5rem;
+				border-radius: 999px;
+				background: #0f6b4f;
+				color: #fff;
+				font-weight: 600;
+				text-decoration: none;
+			}
+		</style>
+	</head>
+	<body>
+		<img src="/mascot/santri-think.webp" alt="" width="480" height="480" />
+		<p>Kode %sveltekit.status%</p>
+		<h1>Maaf, sedang ada gangguan</h1>
+		<p>%sveltekit.error.message%</p>
+		<a href="">Coba lagi</a>
+	</body>
+</html>

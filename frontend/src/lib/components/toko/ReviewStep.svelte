@@ -14,6 +14,10 @@
 		form: FormState | null;
 	} = $props();
 
+	// A calendar date: read and shown in UTC so no timezone can shift the day.
+	const birthDate = (iso: string | null | undefined) =>
+		iso && new Date(iso).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' });
+
 	const groups = $derived.by(() => {
 		const { identity, alumni, business, bank } = application;
 		return [
@@ -23,7 +27,10 @@
 				rows: [
 					['Nama', identity.legal_name],
 					['NIK', identity.nik_masked],
-					['Lahir', [identity.birth_place, identity.birth_date].filter(Boolean).join(', ')],
+					[
+						'Lahir',
+						[identity.birth_place, birthDate(identity.birth_date)].filter(Boolean).join(', ')
+					],
 					['Alamat', identity.address]
 				]
 			},
@@ -76,7 +83,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -- in-app paths -->
 
 {#each groups as group (group.step)}
-	<section class="rounded-xl border p-3">
+	<section class="rounded-2xl border border-l-4 border-l-primary bg-muted/30 p-3">
 		<div class="flex items-center justify-between gap-2">
 			<h3 class="font-bold">{group.title}</h3>
 			<a

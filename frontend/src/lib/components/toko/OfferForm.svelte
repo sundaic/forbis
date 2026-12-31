@@ -14,7 +14,7 @@
 	method="POST"
 	action="?/offer"
 	{@attach enhance(busy)}
-	class="flex flex-col gap-4 rounded-2xl border-2 border-primary/30 bg-card p-4 sm:p-6"
+	class="flex flex-col gap-4 rounded-2xl border-2 border-primary/30 bg-card p-4 shadow-md shadow-primary/10 sm:rounded-3xl sm:p-6"
 >
 	<h2 class="text-lg font-bold">{revised ? 'Ubah penawaran' : 'Buat penawaran'}</h2>
 	{#each order.items as item (item.id)}

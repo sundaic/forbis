@@ -14,7 +14,10 @@
 <div class="flex flex-col gap-3 leading-relaxed">
 	{#each blocks as block, index (index)}
 		{#if block.type === 'heading'}
-			<svelte:element this={`h${block.level}`} class="mt-4 text-lg font-bold first:mt-0">
+			<svelte:element
+				this={`h${block.level}`}
+				class="title-accent mt-4 text-lg font-bold first:mt-0"
+			>
 				{@render inline(block.text)}
 			</svelte:element>
 		{:else if block.type === 'paragraph'}
